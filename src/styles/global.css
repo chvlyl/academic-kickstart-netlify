@@ -32,7 +32,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .introduction-text { display: contents; }
 h1 { grid-column: 1; font-family: var(--display); font-size: 56px; font-weight: 400; line-height: 1.15; letter-spacing: -.035em; }
 .biography { grid-column: 1; max-width: 72ch; margin-top: 8px; font-size: 16px; }
-.biography .lead { font-size: 23px; line-height: 1.5; letter-spacing: -.02em; margin-bottom: 22px; }
 .biography p + p { margin-top: 16px; }
 .social-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0 0 -6px; }
 .social-links a { display: grid; place-items: center; width: 44px; height: 44px; color: var(--link); text-decoration: none; }
@@ -76,7 +75,6 @@ h1 { grid-column: 1; font-family: var(--display); font-size: 56px; font-weight: 
   .biography { grid-column: 1 / -1; margin: 2px 0 0; font-size: 15px; line-height: 1.8; }
   .biography p + p { margin-top: 15px; }
   .social-links { margin-top: 0; gap: 9px; }
-  .biography .lead { font-size: 20px; line-height: 1.5; margin-bottom: 20px; }
   .education, .experience-list { gap: 24px; margin-top: 24px; }
   .education h3, .experience h3 { font-size: 16px; }
   .education p, .company { font-size: 15px; }

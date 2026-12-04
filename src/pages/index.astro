@@ -43,7 +43,7 @@ const socialIcons: Record<string, string> = {
           <div class="introduction-text">
             <h1 id="name">{profile.name}</h1>
             <div class="biography">
-              {profile.biography.map((paragraph, index) => <p class:list={{ lead: index === 0 }}>{paragraph}</p>)}
+              {profile.biography.map((paragraph) => <p>{paragraph}</p>)}
             </div>
             <ul class="social-links" aria-label="Contact and profiles">
               {profile.links.map((link) => (
