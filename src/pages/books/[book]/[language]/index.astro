@@ -8,7 +8,7 @@ import Icon from '../../../../components/books/Icon.astro';
 export const getStaticPaths = editionPaths;
 interface Props { volume: Volume }
 const { volume } = Astro.props;
-const { book, opening, chapters, characters } = volume;
+const { book, opening } = volume;
 const waves = Array.from({ length: 33 }, (_, n) => {
   const t = n / 32;
   return `M-20 ${120+190*t} C140 ${140+280*t},260 ${530-130*t},435 ${400-140*t} S725 ${70+440*t},960 ${180+220*t} S1290 ${430-430*t},1460 ${170-155*t}`;
@@ -25,15 +25,10 @@ const waves = Array.from({ length: 33 }, (_, n) => {
         <div class="book-info">
           <h1>{book.title}</h1>
           <p class="subtitle">{book.subtitle}</p>
-          <p class="byline">
-            <span>{book.author} <small>著</small></span>
-            <span>全 {chapters.length} 章</span>
-            <span>约 {Math.round(characters / 10000)} 万字</span>
-          </p>
+          <p class="byline">{book.author} <small>著</small></p>
           <p class="blurb">{book.description}</p>
           <div class="cta">
             <a class="primary" data-start href={opening.url}><Icon name="book" /><span>开始阅读</span></a>
-            <a class="toc-link" href="#contents">查看目录 <Icon name="down" /></a>
           </div>
           <a class="resume-note" hidden></a>
         </div>

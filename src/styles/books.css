@@ -114,7 +114,6 @@ html {
 .action,
 .cta,
 .primary,
-.toc-link,
 .section-head,
 .section-head button,
 .footer,
@@ -246,25 +245,8 @@ html {
 }
 .book-info .byline {
   display: flex;
-  gap: 18px;
   align-items: center;
   margin-top: 17px;
-  font-size: 14px;
-  color: var(--muted);
-}
-.byline span {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-}
-.byline span + span:before {
-  content: '';
-  width: 1px;
-  height: 13px;
-  background: currentColor;
-  opacity: 0.35;
-}
-.byline span:first-child {
   font: 600 18px var(--roman);
   color: var(--accent);
   gap: 7px;
@@ -285,7 +267,6 @@ html {
   opacity: 0.86;
 }
 .cta {
-  gap: 29px;
   margin-top: 31px;
 }
 .cta .primary {
@@ -307,19 +288,6 @@ html {
 }
 .primary .icon {
   width: 20px;
-}
-.cta .toc-link {
-  font-size: 15px;
-  gap: 6px;
-  color: var(--accent);
-  height: 44px;
-}
-.toc-link .icon {
-  width: 17px;
-}
-.cta .toc-link:hover {
-  text-decoration: underline;
-  text-underline-offset: 5px;
 }
 .book-info .resume-note {
   position: absolute;
@@ -870,10 +838,6 @@ dialog p[role='status'] {
     font-size: 21px;
     margin-top: 8px;
   }
-  .book-info .byline,
-  .byline span {
-    gap: 11px;
-  }
   .book-info .byline {
     margin-top: 13px;
   }
@@ -952,10 +916,6 @@ dialog p[role='status'] {
   }
   .book-info .byline {
     justify-content: center;
-    font-size: 13px;
-    margin-top: 13px;
-  }
-  .byline span:first-child {
     font-size: 16px;
   }
   .book-info .blurb {
@@ -967,16 +927,12 @@ dialog p[role='status'] {
   }
   .cta {
     justify-content: center;
-    gap: 27px;
     margin-top: 23px;
   }
   .cta .primary {
     height: 46px;
     min-width: 139px;
     font-size: 15px;
-  }
-  .cta .toc-link {
-    font-size: 14px;
   }
   .book-info .resume-note {
     left: 50%;
@@ -1104,10 +1060,6 @@ dialog p[role='status'] {
   }
   .bar .tools {
     margin-left: 9px;
-  }
-  .book-info .byline,
-  .byline span {
-    gap: 8px;
   }
   .reader-tools {
     gap: 8px;

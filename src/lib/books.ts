@@ -59,11 +59,7 @@ async function assemble(book: Edition) {
   }));
   const closing = section(book.closing);
   const pages = [opening, ...chapters.flatMap((group) => group.pages), closing];
-  const characters = pages.reduce(
-    (count, page) => count + (page.excerpt.match(/\p{Script=Han}/gu)?.length ?? 0),
-    0,
-  );
-  return { book, opening, closing, chapters, pages, characters };
+  return { book, opening, closing, chapters, pages };
 }
 
 export type Volume = Awaited<ReturnType<typeof assemble>>;
