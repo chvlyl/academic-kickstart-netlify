@@ -74,7 +74,9 @@ h1 { grid-column: 1; font-family: var(--display); font-size: 56px; font-weight: 
   h1 { grid-column: 1 / -1; font-size: clamp(26px, 8.3vw, 54px); line-height: 1.06; letter-spacing: -.055em; }
   .biography { grid-column: 1 / -1; margin: 2px 0 0; font-size: 15px; line-height: 1.8; }
   .biography p + p { margin-top: 15px; }
-  .social-links { margin-top: 0; gap: 9px; }
+  .social-links { margin: 0 -6px; flex-wrap: nowrap; gap: 0; }
+  .social-links li { flex: 0 1 53px; }
+  .social-links a { width: 100%; }
   .education, .experience-list { gap: 24px; margin-top: 24px; }
   .education h3, .experience h3 { font-size: 16px; }
   .education p, .company { font-size: 15px; }
