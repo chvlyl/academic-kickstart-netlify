@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+
+interface Props { isShelf?: boolean; reader?: boolean }
+const { isShelf, reader } = Astro.props;
+const label = isShelf ? 'Switch to dark mode' : '切换夜间模式';
+---
+<div class="tools">
+  {reader && <button type="button" class="action" data-action="text" aria-label="调整字号" title="调整字号"><span>Aa</span></button>}
+  {!isShelf && <button type="button" class="action" data-action="search" aria-label="搜索全书" title="搜索全书">
+    <Icon name="search" />
+  </button>}
+  <button type="button" class="action" data-action="theme" aria-label={label} title={label}>
+    <Icon name="moon" /><Icon name="sun" />
+  </button>
+</div>

@@ -1,0 +1,35 @@
+---
+import type { Volume } from '../../lib/books';
+import Icon from './Icon.astro';
+
+interface Props { volume: Volume; current?: string }
+const { volume, current } = Astro.props;
+const { opening, closing, chapters } = volume;
+---
+<nav class="chapters" aria-label="章节目录">
+  <a class="entry endpiece" href={opening.url} data-section={opening.slug} aria-current={current === opening.slug ? 'page' : undefined}>
+    <span>{opening.short}</span>{!current && <Icon name="right" />}
+  </a>
+  {chapters.map((group, i) => (
+    <details open={current ? group.pages.some(page => page.slug === current) : i === 0}>
+      <summary>
+        <span class="chapter-no">{group.number}</span>
+        <span>{group.name}</span>
+        {!current && <small>{group.pages.length} 节</small>}
+        <Icon name="down" />
+      </summary>
+      <div>
+        {group.pages.map((page, j) => (
+          <a class="entry child" href={page.url} data-section={page.slug} aria-current={current === page.slug ? 'page' : undefined}>
+            <span class="number">{String(j + 1).padStart(2, '0')}</span>
+            <span>{page.short}</span>
+            {!current && <Icon name="right" />}
+          </a>
+        ))}
+      </div>
+    </details>
+  ))}
+  <a class="entry endpiece" href={closing.url} data-section={closing.slug} aria-current={current === closing.slug ? 'page' : undefined}>
+    <span>{closing.short}</span>{!current && <Icon name="right" />}
+  </a>
+</nav>

@@ -1,0 +1,18 @@
+---
+import { coverImage, type Edition } from '../../lib/books';
+import '../../styles/book-cover.css';
+
+interface Props { book: Edition }
+const { book } = Astro.props;
+const image = await coverImage(book);
+---
+<div class="volume" aria-hidden="true" lang={book.lang}>
+  <div class="jacket">
+    <div class="jacket-copy">
+      <strong>{book.title}</strong>
+      <span>{book.subtitle}</span>
+    </div>
+    <div class="art" style={{backgroundImage: 'url(' + image + ')'}}></div>
+    <div class="imprint">{book.author}</div>
+  </div>
+</div>

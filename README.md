@@ -1,6 +1,6 @@
 # Eric Zhang Chen's homepage
 
-A minimal, single-page Astro website, published with GitHub Pages. The page presents About, Experience, Education, and Publications in that order. There is no blog or project section.
+An Astro website published with GitHub Pages. The English homepage presents About, Books, Experience, Education, and Publications. The bookshelf links to the Chinese edition of *Chasing Dreams* by EZ.
 
 ## Local development
 
@@ -28,7 +28,10 @@ No environment file, database, external font service, or server adapter is requi
 | `src/data/profile.json` | Biography, links, education, and experience |
 | `src/data/publications.json` | Publication records, ordered newest first |
 | `src/data/scholar.json` | Google Scholar source, verification date, and citation snapshot |
-| `src/pages/index.astro` | Single-page structure |
+| `src/pages/index.astro` | Homepage structure |
+| `src/content/books/my-ai-journey/zh/book.json` | Book details, English listing and ordered table of contents |
+| `src/content/books/my-ai-journey/zh/sections/*.md` | Published Chinese manuscript, one file per reading page |
+| `src/lib/books.ts` | Edition registry and navigation |
 | `src/components/Publication.astro` | Publication formatting |
 | `src/styles/global.css` | Typography, spacing, colors, and responsive layout |
 
@@ -38,7 +41,13 @@ Education was migrated from the previous website. The standalone Interests list 
 
 Dates retain the source's precision (year, month, or day). The two records missing dates and venues in Scholar were supplemented from their official ISMRM abstract pages: NAA (2025, Abstract 3984) and real-time MRI in gastroesophageal reflux disease (2023, Abstract 0505). Their original Scholar fields and the additional ISMRM sources are retained in the data. The citation snapshot is 6,200 total citations, h-index 23, and i10-index 36. Citation metrics are retained in the source snapshot rather than repeated in the biography. This is a manually verified snapshot, not a live Scholar integration. For future updates, edit the publication data and refresh the verification date and citation snapshot together.
 
-The original `content/`, `config/`, `static/`, and `themes/` directories are retained as migration references. Astro does not build them, and the Hugo theme submodule is not needed for development or deployment. Edit `src/data/` for the new website.
+The original `content/`, `config/`, `static/`, and `themes/` directories are retained as migration references. Astro does not build them, and the Hugo theme submodule is not needed for development or deployment.
+
+## Updating a book
+
+Edit the Markdown in this repository for all future revisions. The GitBook edition is independent. Keep filenames stable because they determine public URLs. The front matter holds the full title, an optional short title for navigation and optional opening verse. To publish a new section, add a Markdown file and put its filename without the extension in the appropriate chapter in `book.json`. Keep drafts and private notes outside this public repository.
+
+The build generates the table of contents, previous and next links, and the search index from the same ordered manifest. Check `/books/my-ai-journey/zh/` locally before pushing. The browser loads search data on demand and stores reading progress locally per edition. For a future translation, reuse the section identifiers under a separate language directory so equivalent pages can be linked directly.
 
 ## GitHub Pages
 

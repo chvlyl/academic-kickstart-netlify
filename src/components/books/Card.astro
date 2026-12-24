@@ -1,0 +1,20 @@
+---
+import type { Edition } from '../../lib/books';
+import Cover from './Cover.astro';
+import Icon from './Icon.astro';
+
+interface Props { book: Edition }
+const { book } = Astro.props;
+const { listing, url } = book;
+---
+<div class="featured">
+  <a class="mini" aria-label={listing.title} href={url}><Cover book={book} /></a>
+  <div>
+    <h3><a href={url}>{listing.title}</a> <small>by {book.author}</small></h3>
+    <p>{listing.subtitle}</p>
+    <p class="stats">{listing.description}</p>
+    <a class="see-book" href={url} hreflang={book.lang}>
+      {listing.action} <Icon name="arrow" />
+    </a>
+  </div>
+</div>

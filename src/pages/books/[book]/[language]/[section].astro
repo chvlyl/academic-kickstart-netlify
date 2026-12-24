@@ -1,0 +1,78 @@
+---
+import { render } from 'astro:content';
+import { editionPaths, type Volume } from '../../../../lib/books';
+import Layout from '../../../../components/books/Layout.astro';
+import Contents from '../../../../components/books/Contents.astro';
+import Tools from '../../../../components/books/Tools.astro';
+import Icon from '../../../../components/books/Icon.astro';
+
+export async function getStaticPaths() {
+  const routes = await editionPaths();
+  return routes.flatMap(({ params, props }) =>
+    props.volume.pages.map(({ slug }, index) => ({
+      params: { ...params, section: slug },
+      props: { volume: props.volume, index },
+    }))
+  );
+}
+
+interface Props { volume: Volume; index: number }
+const { volume, index } = Astro.props;
+const { book, pages } = volume;
+const page = pages[index];
+const { chapter, entry, title, slug, excerpt } = page;
+const { Content } = await render(entry);
+const prev = pages[index - 1];
+const next = pages[index + 1];
+const label = chapter ? chapter.number + '　' + chapter.name : book.title;
+---
+<Layout reader book={book} title={title + ' | ' + book.title} description={excerpt.slice(0, 120)}>
+  <header class="reader-bar">
+    <div class="reader-tools">
+      <a class="book-back" href={book.url}><Icon name="back" />{book.title}</a>
+      <button type="button" data-action="menu" aria-controls="side" aria-expanded="false"><Icon name="menu" />目录</button>
+      <span class="location">{index + 1} / {pages.length}</span>
+      <Tools reader />
+      <div class="popover" hidden>
+        <button type="button" class="action" data-action="decrease" aria-label="减小字号"><Icon name="smaller" /></button>
+        <output></output>
+        <button type="button" class="action" data-action="increase" aria-label="增大字号"><Icon name="larger" /></button>
+      </div>
+    </div>
+    <div class="progress"></div>
+  </header>
+  <div class="reading" data-slug={slug}>
+    <div class="scrim" hidden></div>
+    <aside id="side" aria-label="阅读目录">
+      <div class="side-head">
+        <a href={book.url}><Icon name="book" />全书目录</a>
+        <button type="button" class="action" data-action="close" aria-label="关闭目录"><Icon name="close" /></button>
+      </div>
+      <Contents volume={volume} current={slug} />
+    </aside>
+    <main id="main" class="leaf">
+      <article>
+        <p class="kicker">{label}</p>
+        <h1>{title}</h1>
+        <div class="prose">
+          {entry.data.verse && <blockquote>
+            {entry.data.verse.map(pair => (
+              <p>{pair.split(/(?<=。)\s*/).map(line => <Fragment><span class="verse">{line}</span>{' '}</Fragment>)}</p>
+            ))}
+          </blockquote>}
+          <Content />
+        </div>
+      </article>
+      <nav class="flip" aria-label="章节翻页">
+        <a rel="prev" href={prev?.url ?? book.url}>
+          <Icon name="back" />
+          <span><small>{prev ? '上一节' : '返回书页'}</small>{prev?.short ?? book.title}</span>
+        </a>
+        <a rel="next" href={next?.url ?? book.url}>
+          <span><small>{next ? '下一节' : '返回书页'}</small>{next?.short ?? book.title}</span>
+          <Icon name="arrow" />
+        </a>
+      </nav>
+    </main>
+  </div>
+</Layout>

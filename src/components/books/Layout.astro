@@ -1,0 +1,75 @@
+---
+import { coverImage, home, owner, shelf, type Edition } from '../../lib/books';
+import Icon from './Icon.astro';
+import Tools from './Tools.astro';
+import '../../styles/books.css';
+
+interface Props {
+  title: string;
+  description: string;
+  book?: Edition;
+  reader?: boolean;
+}
+const { title, description, book, reader } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = book ? new URL(await coverImage(book), Astro.site) : null;
+const pageTitle = title + ' | ' + (book?.author ?? owner);
+---
+<!doctype html>
+<html lang={book?.lang ?? 'en'} id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="author" content={book?.author ?? owner} />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content={reader ? 'article' : book ? 'book' : 'website'} />
+    {image && <meta property="og:image" content={image} />}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+    <script is:inline>
+      try {
+        const settings = JSON.parse(localStorage.getItem('journey.preferences') || '{}');
+        if (settings.dark) document.documentElement.dataset.theme = 'dark';
+        if (settings.size) document.documentElement.style.setProperty('--read-size', settings.size + 'px');
+      } catch {}
+    </script>
+    <script>
+      import '../../scripts/book-reader.js';
+    </script>
+  </head>
+  <body data-edition={book?.url}>
+    <a class="skip" href="#main">{book ? '跳到正文' : 'Skip to content'}</a>
+    {!reader && (
+      <header class="mast" lang="en">
+        <div class="container bar">
+          <a class="signature" href={home}><Icon name="logo" />{owner}</a>
+          <nav aria-label="Main navigation">
+            <a href={home}>Home</a>
+            <a class="selected" href={shelf}>Books</a>
+          </nav>
+          <Tools isShelf={!book} />
+        </div>
+      </header>
+    )}
+    <slot />
+    {!reader && <footer class="container footer">
+      <a href={home}>{owner}</a>
+      <a href="#top">{book ? '回到顶部' : 'Back to top'} <Icon name="top" /></a>
+    </footer>}
+    {book && (
+      <dialog id="search" aria-label="搜索全书">
+        <form method="dialog">
+          <Icon name="search" />
+          <input type="search" autocomplete="off" aria-label="搜索全书" placeholder="搜索章节或正文" maxlength="80" />
+          <button aria-label="关闭搜索"><Icon name="close" /></button>
+        </form>
+        <p role="status"></p>
+        <div class="results"></div>
+      </dialog>
+    )}
+  </body>
+</html>

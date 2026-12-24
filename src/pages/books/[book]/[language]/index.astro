@@ -1,0 +1,50 @@
+---
+import { editionPaths, type Volume } from '../../../../lib/books';
+import Layout from '../../../../components/books/Layout.astro';
+import Cover from '../../../../components/books/Cover.astro';
+import Contents from '../../../../components/books/Contents.astro';
+import Icon from '../../../../components/books/Icon.astro';
+
+export const getStaticPaths = editionPaths;
+interface Props { volume: Volume }
+const { volume } = Astro.props;
+const { book, opening, chapters, characters } = volume;
+const waves = Array.from({ length: 33 }, (_, n) => {
+  const t = n / 32;
+  return `M-20 ${120+190*t} C140 ${140+280*t},260 ${530-130*t},435 ${400-140*t} S725 ${70+440*t},960 ${180+220*t} S1290 ${430-430*t},1460 ${170-155*t}`;
+});
+---
+<Layout book={book} title={book.title + ' ' + book.subtitle} description={book.description}>
+  <main id="main">
+    <section class="hero">
+      <svg class="waves" viewBox="0 0 1440 480" preserveAspectRatio="none" aria-hidden="true">
+        {waves.map(d => <path d={d} />)}
+      </svg>
+      <div class="container showcase">
+        <div class="stage"><Cover book={book} /></div>
+        <div class="book-info">
+          <h1>{book.title}</h1>
+          <p class="subtitle">{book.subtitle}</p>
+          <p class="byline">
+            <span>{book.author} <small>著</small></span>
+            <span>全 {chapters.length} 章</span>
+            <span>约 {Math.round(characters / 10000)} 万字</span>
+          </p>
+          <p class="blurb">{book.description}</p>
+          <div class="cta">
+            <a class="primary" data-start href={opening.url}><Icon name="book" /><span>开始阅读</span></a>
+            <a class="toc-link" href="#contents">查看目录 <Icon name="down" /></a>
+          </div>
+          <a class="resume-note" hidden></a>
+        </div>
+      </div>
+    </section>
+    <section class="container catalogue" id="contents">
+      <div class="section-head">
+        <h2>目录</h2>
+        <button type="button" data-action="expand"><Icon name="expand" /><span>全部展开</span></button>
+      </div>
+      <Contents volume={volume} />
+    </section>
+  </main>
+</Layout>

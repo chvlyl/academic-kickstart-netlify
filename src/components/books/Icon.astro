@@ -1,0 +1,28 @@
+---
+const sprite = {
+  logo:'<path d="M16 27C12 23 8 22 2 22V6c6 0 11 2 14 6 3-4 8-6 14-6v16c-6 0-10 1-14 5Z" fill="currentColor" stroke="none"/><path d="M16 13v12M6 10c3 .6 5.6 1.7 7 3.2M26 10c-3 .6-5.6 1.7-7 3.2" stroke="var(--paper)" stroke-width="1.3"/><path d="M6 3c4 .5 8 2.5 10 5 2-2.5 6-4.5 10-5"/>',
+  search:'<circle cx="10.5" cy="10.5" r="7.3"/><path d="m16 16 5 5"/>',
+  moon:'<path d="M20.7 14A9 9 0 1 1 10 3.3 8.3 8.3 0 0 0 20.7 14Z"/>',
+  sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/>',
+  book:'<path d="M12 6C9.4 4.2 6 3.7 2 4.5V19c4-.9 7.4-.4 10 1.3 2.6-1.7 6-2.2 10-1.3V4.5C18 3.7 14.6 4.2 12 6Zm0 0v14"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
+  right:'<path d="m9 6 6 6-6 6"/>',
+  arrow:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+  back:'<path d="M20 12H4m7-7-7 7 7 7"/>',
+  close:'<path d="m5 5 14 14M19 5 5 19"/>',
+  menu:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.6M3 12h.6M3 18h.6"/>',
+  expand:'<path d="m7 9 5-5 5 5M7 15l5 5 5-5"/>',
+  smaller:'<path d="M5 12h14"/>', larger:'<path d="M5 12h14M12 5v14"/>',
+  top:'<path d="M12 20V4m-7 7 7-7 7 7"/>',
+};
+interface Props { name: keyof typeof sprite }
+const { name } = Astro.props;
+---
+<svg
+  class:list={['icon', name]}
+  width="22" height="22"
+  viewBox={name === 'logo' ? '0 0 32 32' : '0 0 24 24'}
+  fill="none" stroke="currentColor" stroke-width="1.75"
+  stroke-linecap="round" stroke-linejoin="round"
+  aria-hidden="true" set:html={sprite[name]}
+/>

@@ -1,5 +1,7 @@
 ---
 import Publication from '../components/Publication.astro';
+import BookCard from '../components/books/Card.astro';
+import { editions, shelf } from '../lib/books';
 import profile from '../data/profile.json';
 import publications from '../data/publications.json';
 import '../styles/global.css';
@@ -34,7 +36,7 @@ const socialIcons: Record<string, string> = {
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" />
   </head>
-  <body>
+  <body class="profile">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <main id="main" class="page">
@@ -57,6 +59,14 @@ const socialIcons: Record<string, string> = {
           </div>
         </div>
 
+      </section>
+
+      <section id="books" class="section" aria-labelledby="books-heading">
+        <div class="section-heading">
+          <h2 id="books-heading">Books</h2>
+          <a class="scholar-link" href={shelf}>View bookshelf</a>
+        </div>
+        <BookCard book={editions[0]} />
       </section>
 
       <section id="experience" class="section" aria-labelledby="experience-heading">
