@@ -3,11 +3,14 @@
   "title": "追梦路上",
   "subtitle": "从双螺旋到AI大模型的跨界旅程",
   "description": "欢迎来到我的世界。这是一本关于我人生旅途的书。我想和你分享很多有趣的故事，失败和成功经验，还有我的胡思乱想。",
+  "summary": "从分子生物学到医疗 AI，这是我一路求学和工作的故事。",
+  "action": "阅读中文版",
   "listing": {
+    "lang": "en",
     "title": "Chasing Dreams",
     "subtitle": "From the double helix to large language models",
     "description": "A memoir of my journey from molecular biology to medical AI.",
-    "action": "Read in Chinese"
+    "status": "English edition in preparation"
   },
   "opening": "intro",
   "chapters": [

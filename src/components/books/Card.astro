@@ -7,14 +7,21 @@ interface Props { book: Edition }
 const { book } = Astro.props;
 const { listing, url } = book;
 ---
-<div class="featured">
-  <a class="mini" aria-label={listing.title} href={url}><Cover book={book} /></a>
-  <div>
-    <h3><a href={url}>{listing.title}</a> <small>by {book.author}</small></h3>
-    <p>{listing.subtitle}</p>
-    <p class="stats">{listing.description}</p>
+<div class="book-pair">
+  <div class="edition" lang={listing.lang}>
+    <div class="mini"><Cover book={book} copy={listing} /></div>
+    <h3>{listing.title} <small>by {book.author}</small></h3>
+    <p class="edition-subtitle">{listing.subtitle}</p>
+    <p class="edition-summary">{listing.description}</p>
+    <p class="edition-status">{listing.status}</p>
+  </div>
+  <div class="edition" lang={book.lang}>
+    <a class="mini" aria-label={book.title} href={url}><Cover book={book} /></a>
+    <h3><a href={url}>{book.title}</a> <small>{book.author} 著</small></h3>
+    <p class="edition-subtitle">{book.subtitle}</p>
+    <p class="edition-summary">{book.summary}</p>
     <a class="see-book" href={url} hreflang={book.lang}>
-      {listing.action} <Icon name="arrow" />
+      {book.action} <Icon name="arrow" />
     </a>
   </div>
 </div>
