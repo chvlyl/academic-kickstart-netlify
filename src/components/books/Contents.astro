@@ -5,8 +5,9 @@ import Icon from './Icon.astro';
 interface Props { volume: Volume; current?: string }
 const { volume, current } = Astro.props;
 const { opening, closing, chapters } = volume;
+const en = volume.book.language === 'en';
 ---
-<nav class="chapters" aria-label="章节目录">
+<nav class="chapters" aria-label={en ? 'Table of contents' : '章节目录'}>
   <a class="entry endpiece" href={opening.url} data-section={opening.slug} aria-current={current === opening.slug ? 'page' : undefined}>
     <span>{opening.short}</span>{!current && <Icon name="right" />}
   </a>
@@ -15,7 +16,7 @@ const { opening, closing, chapters } = volume;
       <summary>
         <span class="chapter-no">{group.number}</span>
         <span>{group.name}</span>
-        {!current && <small>{group.pages.length} 节</small>}
+        {!current && <small>{group.pages.length} {en ? (group.pages.length === 1 ? 'section' : 'sections') : '节'}</small>}
         <Icon name="down" />
       </summary>
       <div>

@@ -59,7 +59,7 @@ jobs:
             [[ "$OPERATION" == verify || "$OPERATION" == deploy ]]
             [[ -z "$RELEASE" || "$RELEASE" =~ ^[0-9a-f]{40}$ ]]
           fi
-      - name: Fetch the fixed Chinese release
+      - name: Fetch the fixed book release
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: chvlyl/MyAIJourney
@@ -84,7 +84,7 @@ jobs:
           if [[ -n "$RELEASE" && "$RELEASE" != "$actual" ]]; then
             echo "Superseded notification. Building the current release instead."
           fi
-          export CHASING_DREAMS_ZH="$RUNNER_TEMP/checked-zh"
+          export CHASING_DREAMS_ZH="$RUNNER_TEMP/checked-book/zh"
           node scripts/check-release.mjs prepare
           echo "CHASING_DREAMS_ZH=$CHASING_DREAMS_ZH" >> "$GITHUB_ENV"
       - name: Check, build and scan static output
@@ -104,7 +104,7 @@ jobs:
           PAGES_BASE: ${{ steps.pages.outputs.base_path }}
         run: |
           set -euo pipefail
-          if [[ "$(git rev-parse HEAD:src/content/books/my-ai-journey/zh)" == "$(git -C .book-input rev-parse HEAD:manuscript/zh)" ]]; then
+          if [[ ! -d "$RUNNER_TEMP/checked-book/en" && "$(git rev-parse HEAD:src/content/books/my-ai-journey/zh)" == "$(git -C .book-input rev-parse HEAD:manuscript/zh)" ]]; then
             env -u CHASING_DREAMS_ZH npm run build -- --outDir "$RUNNER_TEMP/recovery" > "$RUNNER_TEMP/recovery.log" 2>&1
             diff -qr dist "$RUNNER_TEMP/recovery"
             echo "Release matches recovery build."

@@ -1,7 +1,7 @@
 ---
 import Publication from '../components/Publication.astro';
 import BookCard from '../components/books/Card.astro';
-import { editions, shelf } from '../lib/books';
+import { chineseEdition, shelf } from '../lib/books';
 import profile from '../data/profile.json';
 import publications from '../data/publications.json';
 import '../styles/global.css';
@@ -66,7 +66,7 @@ const socialIcons: Record<string, string> = {
           <h2 id="books-heading">Books</h2>
           <a class="scholar-link" href={shelf}>View bookshelf</a>
         </div>
-        <BookCard book={editions[0]} />
+        <BookCard book={chineseEdition} />
       </section>
 
       <section id="experience" class="section" aria-labelledby="experience-heading">

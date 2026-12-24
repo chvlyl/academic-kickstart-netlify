@@ -1,11 +1,11 @@
 ---
-import { editions } from '../../lib/books';
+import { chineseEdition } from '../../lib/books';
 import Layout from '../../components/books/Layout.astro';
 import Card from '../../components/books/Card.astro';
 ---
 <Layout title="Books" description="Read books by EZ, including Chasing Dreams, a memoir about the journey from molecular biology to medical AI.">
   <main class="container shelf" id="main">
     <h1>Books</h1>
-    {editions.map(book => <Card book={book} />)}
+    <Card book={chineseEdition} />
   </main>
 </Layout>

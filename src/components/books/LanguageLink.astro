@@ -1,0 +1,12 @@
+---
+import { otherEdition, type Edition } from '../../lib/books';
+
+interface Props { book: Edition; slug?: string }
+const { book, slug } = Astro.props;
+const other = otherEdition(book);
+---
+{other && (
+  <a class="language-link" lang={other.lang} hreflang={other.lang} href={other.url + (slug ? slug + '/' : '')}>
+    {other.language === 'en' ? 'English' : '中文版'}
+  </a>
+)}

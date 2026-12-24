@@ -1,18 +1,24 @@
 ---
-import type { Edition } from '../../lib/books';
+import { englishEdition, englishListing, type Edition } from '../../lib/books';
 import Cover from './Cover.astro';
 import Icon from './Icon.astro';
 
 interface Props { book: Edition }
 const { book } = Astro.props;
-const { listing, url } = book;
+const { url } = book;
+const listing = englishEdition ?? englishListing;
 ---
 <div class="book-pair">
   <div class="edition" lang={listing.lang}>
-    <div class="mini"><Cover book={book} copy={listing} /></div>
-    <h3>{listing.title} <small>by {book.author}</small></h3>
+    {englishEdition
+      ? <a class="mini" aria-label={listing.title} href={englishEdition.url}><Cover book={englishEdition} /></a>
+      : <div class="mini"><Cover book={book} copy={listing} /></div>}
+    <h3>{englishEdition ? <a href={englishEdition.url}>{listing.title}</a> : listing.title} <small>by {book.author}</small></h3>
     <p class="edition-subtitle">{listing.subtitle}</p>
-    <p class="edition-summary">{listing.description}</p>
+    <p class="edition-summary">{englishListing.description}</p>
+    {englishEdition && <a class="see-book" href={englishEdition.url} hreflang="en">
+      {englishEdition.action} <Icon name="arrow" />
+    </a>}
   </div>
   <div class="edition" lang={book.lang}>
     <a class="mini" aria-label={book.title} href={url}><Cover book={book} /></a>

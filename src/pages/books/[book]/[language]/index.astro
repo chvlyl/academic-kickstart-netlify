@@ -1,5 +1,6 @@
 ---
 import { editionPaths, type Volume } from '../../../../lib/books';
+import LanguageLink from '../../../../components/books/LanguageLink.astro';
 import Layout from '../../../../components/books/Layout.astro';
 import Cover from '../../../../components/books/Cover.astro';
 import Contents from '../../../../components/books/Contents.astro';
@@ -9,6 +10,7 @@ export const getStaticPaths = editionPaths;
 interface Props { volume: Volume }
 const { volume } = Astro.props;
 const { book, opening } = volume;
+const en = book.language === 'en';
 const waves = Array.from({ length: 33 }, (_, n) => {
   const t = n / 32;
   return `M-20 ${120+190*t} C140 ${140+280*t},260 ${530-130*t},435 ${400-140*t} S725 ${70+440*t},960 ${180+220*t} S1290 ${430-430*t},1460 ${170-155*t}`;
@@ -25,10 +27,11 @@ const waves = Array.from({ length: 33 }, (_, n) => {
         <div class="book-info">
           <h1>{book.title}</h1>
           <p class="subtitle">{book.subtitle}</p>
-          <p class="byline">{book.author} <small>著</small></p>
+          <p class="byline">{en ? 'by ' + book.author : <Fragment>{book.author} <small>著</small></Fragment>}</p>
           <p class="blurb">{book.description}</p>
           <div class="cta">
-            <a class="primary" data-start href={opening.url}><Icon name="book" /><span>开始阅读</span></a>
+            <a class="primary" data-start href={opening.url}><Icon name="book" /><span>{en ? 'Start reading' : '开始阅读'}</span></a>
+            <LanguageLink book={book} />
           </div>
           <a class="resume-note" hidden></a>
         </div>
@@ -36,8 +39,8 @@ const waves = Array.from({ length: 33 }, (_, n) => {
     </section>
     <section class="container catalogue" id="contents">
       <div class="section-head">
-        <h2>目录</h2>
-        <button type="button" data-action="expand"><Icon name="expand" /><span>全部展开</span></button>
+        <h2>{en ? 'Contents' : '目录'}</h2>
+        <button type="button" data-action="expand"><Icon name="expand" /><span>{en ? 'Expand all' : '全部展开'}</span></button>
       </div>
       <Contents volume={volume} />
     </section>

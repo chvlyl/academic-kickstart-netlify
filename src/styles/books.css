@@ -1071,6 +1071,74 @@ dialog p[role='status'] {
     width: 33px;
   }
 }
+.cta {
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.section-info {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+}
+.language-link {
+  flex: none;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--hair);
+  text-underline-offset: 4px;
+}
+.language-link:hover {
+  text-decoration-color: currentColor;
+}
+html:lang(en) :is(.book-info h1, .book-info .subtitle, .book-back, .leaf h1, .prose) {
+  font-family: var(--roman);
+  letter-spacing: normal;
+}
+html:lang(en) .book-info h1 {
+  font-size: clamp(34px, 5vw, 60px);
+  line-height: 1.08;
+}
+html:lang(en) .book-info .subtitle {
+  text-wrap: balance;
+}
+html:lang(en) .book-info .blurb {
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+html:lang(en) .leaf h1 {
+  line-height: 1.22;
+}
+html:lang(en) .prose {
+  line-height: 1.7;
+}
+html:lang(en) .entry, html:lang(en) .chapters summary {
+  line-height: 1.4;
+  padding-block: 10px;
+  overflow-wrap: anywhere;
+}
+html:lang(en) .chapter-no {
+  flex: none;
+  min-width: 5.5em;
+}
+@media (max-width: 560px) {
+  html:lang(en) .catalogue summary small {
+    display: none;
+  }
+  html:lang(en) .book-back {
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  html:lang(en) .reader-tools [data-action='menu'] span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

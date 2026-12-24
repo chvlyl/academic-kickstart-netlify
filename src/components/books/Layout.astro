@@ -1,5 +1,5 @@
 ---
-import { coverImage, home, owner, shelf, type Edition } from '../../lib/books';
+import { coverImage, editions, home, owner, shelf, type Edition } from '../../lib/books';
 import Icon from './Icon.astro';
 import Tools from './Tools.astro';
 import '../../styles/books.css';
@@ -11,6 +11,8 @@ interface Props {
   reader?: boolean;
 }
 const { title, description, book, reader } = Astro.props;
+const en = !book || book.language === 'en';
+const searchLabel = en ? 'Search this book' : '搜索全书';
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const image = book ? new URL(await coverImage(book), Astro.site) : null;
 const pageTitle = title + ' | ' + (book?.author ?? owner);
@@ -24,6 +26,9 @@ const pageTitle = title + ' | ' + (book?.author ?? owner);
     <meta name="author" content={book?.author ?? owner} />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {book && editions.length > 1 && editions.map(edition => (
+      <link rel="alternate" hreflang={edition.lang} href={new URL(edition.url + Astro.url.pathname.slice(book.url.length), Astro.site)} />
+    ))}
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -42,7 +47,7 @@ const pageTitle = title + ' | ' + (book?.author ?? owner);
     </script>
   </head>
   <body data-edition={book?.url}>
-    <a class="skip" href="#main">{book ? '跳到正文' : 'Skip to content'}</a>
+    <a class="skip" href="#main">{en ? 'Skip to content' : '跳到正文'}</a>
     {!reader && (
       <header class="mast" lang="en">
         <div class="container bar">
@@ -51,21 +56,21 @@ const pageTitle = title + ' | ' + (book?.author ?? owner);
             <a href={home}>Home</a>
             <a class="selected" href={shelf}>Books</a>
           </nav>
-          <Tools isShelf={!book} />
+          <Tools isShelf={!book} en={en} />
         </div>
       </header>
     )}
     <slot />
     {!reader && <footer class="container footer">
       <a href={home}>{owner}</a>
-      <a href="#top">{book ? '回到顶部' : 'Back to top'} <Icon name="top" /></a>
+      <a href="#top">{en ? 'Back to top' : '回到顶部'} <Icon name="top" /></a>
     </footer>}
     {book && (
-      <dialog id="search" aria-label="搜索全书">
+      <dialog id="search" aria-label={searchLabel}>
         <form method="dialog">
           <Icon name="search" />
-          <input type="search" autocomplete="off" aria-label="搜索全书" placeholder="搜索章节或正文" maxlength="80" />
-          <button aria-label="关闭搜索"><Icon name="close" /></button>
+          <input type="search" autocomplete="off" aria-label={searchLabel} placeholder={en ? 'Search titles and text' : '搜索章节或正文'} maxlength="80" />
+          <button aria-label={en ? 'Close search' : '关闭搜索'}><Icon name="close" /></button>
         </form>
         <p role="status"></p>
         <div class="results"></div>

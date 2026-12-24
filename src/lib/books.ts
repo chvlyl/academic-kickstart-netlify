@@ -1,6 +1,7 @@
 import { getCollection } from 'astro:content';
 import { getImage } from 'astro:assets';
 import journey from '@journey/book.json';
+import english from '@english/book.json';
 import artwork from '@journey/cover.png';
 
 export const home = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
@@ -8,17 +9,22 @@ export const shelf = home + 'books/';
 export const owner = 'Eric Zhang Chen';
 
 // Only registered editions and sections in their manifests have public routes.
-export const editions = [
-  {
-    ...journey,
-    id: 'my-ai-journey',
-    language: 'zh',
-    lang: 'zh-Hans',
-    artwork,
-  },
-].map((book) => ({ ...book, url: `${shelf}${book.id}/${book.language}/` }));
+const { listing, ...chinese } = journey;
+export const englishListing = listing;
+function edition(content: typeof chinese, language: 'zh' | 'en') {
+  const id = 'my-ai-journey';
+  const lang = language === 'zh' ? 'zh-Hans' : 'en';
+  return { ...content, id, language, lang, artwork, url: `${shelf}${id}/${language}/` };
+}
 
-export type Edition = (typeof editions)[number];
+export const chineseEdition = edition(chinese, 'zh');
+export const englishEdition = import.meta.env.HAS_ENGLISH ? edition(english, 'en') : undefined;
+export const editions = englishEdition ? [chineseEdition, englishEdition] : [chineseEdition];
+export type Edition = ReturnType<typeof edition>;
+
+export function otherEdition(book: Edition) {
+  return book.language === 'zh' ? englishEdition : chineseEdition;
+}
 
 export async function coverImage(book: Edition) {
   return (await getImage({ src: book.artwork, width: 1200, format: 'webp', quality: 86 })).src;

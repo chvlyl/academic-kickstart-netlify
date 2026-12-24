@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import { editionPaths, type Volume } from '../../../../lib/books';
+import LanguageLink from '../../../../components/books/LanguageLink.astro';
 import Layout from '../../../../components/books/Layout.astro';
 import Contents from '../../../../components/books/Contents.astro';
 import Tools from '../../../../components/books/Tools.astro';
@@ -24,35 +25,40 @@ const { chapter, entry, title, slug, excerpt } = page;
 const { Content } = await render(entry);
 const prev = pages[index - 1];
 const next = pages[index + 1];
-const label = chapter ? chapter.number + '　' + chapter.name : book.title;
+const en = book.language === 'en';
+const label = chapter ? chapter.number + (en ? ' · ' : '　') + chapter.name : book.title;
+const back = en ? 'Back to book' : '返回书页';
 ---
 <Layout reader book={book} title={title + ' | ' + book.title} description={excerpt.slice(0, 120)}>
   <header class="reader-bar">
     <div class="reader-tools">
       <a class="book-back" href={book.url}><Icon name="back" />{book.title}</a>
-      <button type="button" data-action="menu" aria-controls="side" aria-expanded="false"><Icon name="menu" />目录</button>
+      <button type="button" data-action="menu" aria-controls="side" aria-expanded="false"><Icon name="menu" /><span>{en ? 'Contents' : '目录'}</span></button>
       <span class="location">{index + 1} / {pages.length}</span>
-      <Tools reader />
+      <Tools reader en={en} />
       <div class="popover" hidden>
-        <button type="button" class="action" data-action="decrease" aria-label="减小字号"><Icon name="smaller" /></button>
+        <button type="button" class="action" data-action="decrease" aria-label={en ? 'Decrease text size' : '减小字号'}><Icon name="smaller" /></button>
         <output></output>
-        <button type="button" class="action" data-action="increase" aria-label="增大字号"><Icon name="larger" /></button>
+        <button type="button" class="action" data-action="increase" aria-label={en ? 'Increase text size' : '增大字号'}><Icon name="larger" /></button>
       </div>
     </div>
     <div class="progress"></div>
   </header>
   <div class="reading" data-slug={slug}>
     <div class="scrim" hidden></div>
-    <aside id="side" aria-label="阅读目录">
+    <aside id="side" aria-label={en ? 'Book navigation' : '阅读目录'}>
       <div class="side-head">
-        <a href={book.url}><Icon name="book" />全书目录</a>
-        <button type="button" class="action" data-action="close" aria-label="关闭目录"><Icon name="close" /></button>
+        <a href={book.url}><Icon name="book" />{en ? 'Table of contents' : '全书目录'}</a>
+        <button type="button" class="action" data-action="close" aria-label={en ? 'Close contents' : '关闭目录'}><Icon name="close" /></button>
       </div>
       <Contents volume={volume} current={slug} />
     </aside>
     <main id="main" class="leaf">
       <article>
-        <p class="kicker">{label}</p>
+        <div class="section-info">
+          <p class="kicker">{label}</p>
+          <LanguageLink book={book} slug={slug} />
+        </div>
         <h1>{title}</h1>
         <div class="prose">
           {entry.data.verse && <blockquote>
@@ -63,13 +69,13 @@ const label = chapter ? chapter.number + '　' + chapter.name : book.title;
           <Content />
         </div>
       </article>
-      <nav class="flip" aria-label="章节翻页">
+      <nav class="flip" aria-label={en ? 'Section navigation' : '章节翻页'}>
         <a rel="prev" href={prev?.url ?? book.url}>
           <Icon name="back" />
-          <span><small>{prev ? '上一节' : '返回书页'}</small>{prev?.short ?? book.title}</span>
+          <span><small>{prev ? (en ? 'Previous' : '上一节') : back}</small>{prev?.short ?? book.title}</span>
         </a>
         <a rel="next" href={next?.url ?? book.url}>
-          <span><small>{next ? '下一节' : '返回书页'}</small>{next?.short ?? book.title}</span>
+          <span><small>{next ? (en ? 'Next' : '下一节') : back}</small>{next?.short ?? book.title}</span>
           <Icon name="arrow" />
         </a>
       </nav>

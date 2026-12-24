@@ -1,12 +1,12 @@
 import { defineCollection } from 'astro:content';
 import { glob, type LoaderContext } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { journeyURL } from './lib/journey-source.mjs';
+import { englishRoot, journeyURL } from './lib/journey-source.mjs';
 
 const markdown = glob({
   base: journeyURL,
-  pattern: 'sections/*.md',
-  generateId: ({ entry }) => 'my-ai-journey/zh/' + entry.replace(/\.md$/, ''),
+  pattern: englishRoot ? ['zh/sections/*.md', 'en/sections/*.md'] : 'sections/*.md',
+  generateId: ({ entry }) => 'my-ai-journey/' + (englishRoot ? '' : 'zh/') + entry.replace(/\.md$/, ''),
 });
 
 const sections = defineCollection({

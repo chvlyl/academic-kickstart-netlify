@@ -2,7 +2,7 @@ const find = (selector, root = document) => root.querySelector(selector);
 const all = (selector, root = document) => [...root.querySelectorAll(selector)];
 const button = (name) => find('[data-action="' + name + '"]');
 const edition = document.body.dataset.edition;
-const shelf = document.documentElement.lang === 'en';
+const en = document.documentElement.lang === 'en';
 const place = 'place.' + edition;
 const get = (key) => {
   try {
@@ -32,19 +32,19 @@ if (start) {
     note.hidden = !entry;
     if (entry) {
       start.href = entry.href + '#resume';
-      find('span', start).textContent = '继续阅读';
+      find('span', start).textContent = en ? 'Continue reading' : '继续阅读';
       note.href = entry.href + '#resume';
-      note.textContent = '上次读到　' + saved.title;
+      note.textContent = (en ? 'Last read · ' : '上次读到　') + saved.title;
     } else {
       start.href = find('.entry').href;
-      find('span', start).textContent = '开始阅读';
+      find('span', start).textContent = en ? 'Start reading' : '开始阅读';
     }
   };
   window.addEventListener('pageshow', updateStart);
   window.addEventListener('storage', updateStart);
   const details = all('.chapters details');
   const sync = () => {
-    find('span', button('expand')).textContent = details.every((d) => d.open) ? '全部收起' : '全部展开';
+    find('span', button('expand')).textContent = details.every((d) => d.open) ? (en ? 'Collapse all' : '全部收起') : (en ? 'Expand all' : '全部展开');
   };
   details.forEach((d) => d.addEventListener('toggle', sync));
   button('expand').onclick = () => {
@@ -57,7 +57,7 @@ if (start) {
 }
 function theme() {
   document.documentElement.dataset.theme = settings.dark ? 'dark' : 'light';
-  const label = shelf
+  const label = en
     ? settings.dark
       ? 'Switch to light mode'
       : 'Switch to dark mode'
@@ -95,9 +95,9 @@ function updateSearch() {
   const status = find('[role=status]', search);
   status.textContent = q
     ? matches.length
-      ? '找到 ' + matches.length + ' 节'
-      : '没有找到相关内容，换个关键词试试。'
-    : '浏览全书目录';
+      ? en ? matches.length + (matches.length === 1 ? ' section' : ' sections') : '找到 ' + matches.length + ' 节'
+      : en ? 'No results. Try a different search.' : '没有找到相关内容，换个关键词试试。'
+    : en ? 'Browse all sections' : '浏览全书目录';
   results.replaceChildren();
   results.scrollTop = 0;
   for (const p of matches) {
@@ -132,14 +132,14 @@ if (search) {
     input.focus();
     if (index) return updateSearch();
     const status = find('[role=status]', search);
-    status.textContent = '正在加载全书索引…';
+    status.textContent = en ? 'Loading search index…' : '正在加载全书索引…';
     try {
       const response = await fetch(edition + 'search.json');
       if (!response.ok) throw new Error('Search index unavailable');
       index = await response.json();
       updateSearch();
     } catch {
-      status.textContent = '加载失败，请关闭搜索后重试。';
+      status.textContent = en ? 'Search failed to load. Close it and try again.' : '加载失败，请关闭搜索后重试。';
     }
   };
   input.oninput = () => {
