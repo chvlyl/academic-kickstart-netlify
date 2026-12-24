@@ -123,55 +123,18 @@
   height: 1px;
   background: #e1c98fa6;
 }
-/* The English jacket frames the shared illustration in a circular window. */
-.volume[lang='en'] .jacket {
-  background: linear-gradient(125deg, #124949, #073234 60%, #06292d);
-}
-.volume[lang='en'] .jacket-copy {
-  top: 6.5%;
-  left: 9%;
-  width: 86%;
-}
+/* Only the type changes between languages. */
 .volume[lang='en'] .jacket-copy strong {
-  font: 600 19.6cqw/0.99 var(--roman);
-  letter-spacing: -0.045em;
+  font: 700 11.35cqw/1.25 var(--roman);
+  letter-spacing: -0.035em;
   text-indent: 0;
 }
 .volume[lang='en'] .jacket-copy span {
-  font: 500 5.7cqw/1.17 var(--roman);
+  font: 500 5.35cqw/1.12 var(--roman);
   letter-spacing: 0;
   text-wrap: balance;
-  margin: 3.4cqw auto 0;
-  color: #f5dda7;
-}
-.volume[lang='en'] .art {
-  inset: auto auto 10.8% 23.5%;
-  width: 57%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background-position: 58% center;
-  mask-image: none;
-  box-shadow:
-    0 0 0 0.6cqw #e3c683,
-    0 0 0 2cqw #072d31,
-    0 0 0 2.3cqw #d5ba78;
-}
-.volume[lang='en'] .art:before,
-.volume[lang='en'] .art:after {
-  content: '';
-  position: absolute;
-  border: 0.35cqw solid #ead196ab;
-  inset: 16% -23%;
-  border-radius: 50%;
-  transform: rotate(-32deg);
-  mask-image: linear-gradient(90deg, black 20%, transparent 24% 76%, black 80%);
-}
-.volume[lang='en'] .art:after {
-  transform: rotate(32deg);
-}
-.volume[lang='en'] .imprint {
-  bottom: 2.9%;
-  font-size: 6.4cqw;
+  max-width: 90%;
+  margin: 1.7cqw auto 0;
 }
 
 .profile .book-pair {
