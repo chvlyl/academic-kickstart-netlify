@@ -1,7 +1,7 @@
 import { getCollection } from 'astro:content';
 import { getImage } from 'astro:assets';
-import journey from '../content/books/my-ai-journey/zh/book.json';
-import artwork from '../content/books/my-ai-journey/zh/cover.png';
+import journey from '@journey/book.json';
+import artwork from '@journey/cover.png';
 
 export const home = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
 export const shelf = home + 'books/';

@@ -2,43 +2,145 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [astro-pages]
+    branches: [astro-pages, book-verify]
   workflow_dispatch:
+    inputs:
+      operation:
+        description: Verify only or deploy the checked site
+        type: choice
+        options: [verify, deploy]
+        default: verify
+        required: true
+      book:
+        description: Registered book ID
+        type: string
+        default: my-ai-journey
+        required: true
+      release:
+        description: Optional notifying commit, never a checkout ref
+        type: string
+        required: false
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+permissions: {}
 
 concurrency:
-  group: pages
+  group: ${{ github.ref == 'refs/heads/astro-pages' && (github.event_name == 'push' || inputs.operation == 'deploy') && 'pages' || format('verify-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/astro-pages' || github.ref == 'refs/heads/book-verify'
     runs-on: ubuntu-latest
+    environment:
+      name: book-source
+      deployment: false
+    permissions:
+      contents: read
+      pages: read
+    env:
+      ASTRO_TELEMETRY_DISABLED: "1"
+      ASTRO_DISABLE_UPDATE_CHECK: "true"
+    outputs:
+      publish: ${{ steps.current.outputs.publish }}
     steps:
-      - name: Check out source
-        uses: actions/checkout@v7.0.1
+      - name: Check out homepage
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate request
+        env:
+          BOOK: ${{ inputs.book }}
+          OPERATION: ${{ inputs.operation }}
+          RELEASE: ${{ inputs.release }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            [[ "$BOOK" == my-ai-journey ]]
+            [[ "$OPERATION" == verify || "$OPERATION" == deploy ]]
+            [[ -z "$RELEASE" || "$RELEASE" =~ ^[0-9a-f]{40}$ ]]
+          fi
+      - name: Fetch the fixed Chinese release
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: chvlyl/MyAIJourney
+          token: ${{ secrets.BOOKS_READ_TOKEN }}
+          ref: refs/heads/publish
+          fetch-depth: 1
+          persist-credentials: false
+          path: .book-input
       - name: Read GitHub Pages configuration
         id: pages
-        uses: actions/configure-pages@v6.0.0
-      - name: Check, build, and upload static site
-        uses: withastro/action@v6.1.3
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-          build-cmd: npm run check && npm run build
+          package-manager-cache: false
+      - name: Validate and isolate public files
+        env:
+          RELEASE: ${{ inputs.release }}
+        run: |
+          set -euo pipefail
+          actual=$(git -C .book-input rev-parse HEAD)
+          if [[ -n "$RELEASE" && "$RELEASE" != "$actual" ]]; then
+            echo "Superseded notification. Building the current release instead."
+          fi
+          export CHASING_DREAMS_ZH="$RUNNER_TEMP/checked-zh"
+          node scripts/check-release.mjs prepare
+          echo "CHASING_DREAMS_ZH=$CHASING_DREAMS_ZH" >> "$GITHUB_ENV"
+      - name: Check, build and scan static output
         env:
           PAGES_SITE: ${{ steps.pages.outputs.origin }}
           PAGES_BASE: ${{ steps.pages.outputs.base_path }}
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npm run check > "$RUNNER_TEMP/check.log" 2>&1 || { echo "Astro check failed"; exit 1; }
+          npm run build > "$RUNNER_TEMP/build.log" 2>&1 || { echo "Astro build failed"; exit 1; }
+          node scripts/check-release.mjs verify
+      - name: Compare first cutover with bundled recovery build
+        if: github.ref == 'refs/heads/book-verify'
+        env:
+          PAGES_SITE: ${{ steps.pages.outputs.origin }}
+          PAGES_BASE: ${{ steps.pages.outputs.base_path }}
+        run: |
+          set -euo pipefail
+          if [[ "$(git rev-parse HEAD:src/content/books/my-ai-journey/zh)" == "$(git -C .book-input rev-parse HEAD:manuscript/zh)" ]]; then
+            env -u CHASING_DREAMS_ZH npm run build -- --outDir "$RUNNER_TEMP/recovery" > "$RUNNER_TEMP/recovery.log" 2>&1
+            diff -qr dist "$RUNNER_TEMP/recovery"
+            echo "Release matches recovery build."
+          fi
+      - name: Confirm both branch tips before upload
+        id: current
+        env:
+          GH_TOKEN: ${{ secrets.BOOKS_READ_TOKEN }}
+          SITE_TOKEN: ${{ github.token }}
+          DEPLOY: ${{ github.ref == 'refs/heads/astro-pages' && (github.event_name == 'push' || inputs.operation == 'deploy') }}
+        run: |
+          set -euo pipefail
+          book=$(gh api repos/chvlyl/MyAIJourney/git/ref/heads/publish --jq .object.sha)
+          site=$(GH_TOKEN="$SITE_TOKEN" gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)
+          if [[ "$book" != "$(git -C .book-input rev-parse HEAD)" || "$site" != "$GITHUB_SHA" ]]; then
+            echo "Superseded build. Skipping upload and deployment."
+            exit 0
+          fi
+          echo "publish=$DEPLOY" >> "$GITHUB_OUTPUT"
+      - name: Upload only checked output
+        if: steps.current.outputs.publish == 'true' && github.ref == 'refs/heads/astro-pages'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
 
   deploy:
+    if: github.ref == 'refs/heads/astro-pages' && needs.build.outputs.publish == 'true' && (github.event_name == 'push' || inputs.operation == 'deploy')
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy site
         id: deployment
-        uses: actions/deploy-pages@v5.0.1
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

@@ -1,5 +1,8 @@
 {
   "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "paths": { "@journey/*": ["./src/content/books/my-ai-journey/zh/*"] }
+  },
   "include": [".astro/types.d.ts", "src/**/*"],
   "exclude": ["dist", "themes"]
 }

@@ -1,13 +1,26 @@
 import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { glob, type LoaderContext } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { journeyURL } from './lib/journey-source.mjs';
+
+const markdown = glob({
+  base: journeyURL,
+  pattern: 'sections/*.md',
+  generateId: ({ entry }) => 'my-ai-journey/zh/' + entry.replace(/\.md$/, ''),
+});
 
 const sections = defineCollection({
-  loader: glob({
-    base: './src/content/books',
-    pattern: '*/*/sections/*.md',
-    generateId: ({ entry }) => entry.replace(/\.md$/, ''),
-  }),
+  loader: {
+    ...markdown,
+    async load(context: LoaderContext) {
+      // Identical drafts in two checkouts share IDs and digests, but not file paths.
+      if (context.meta.get('source') !== journeyURL.href) {
+        context.store.clear();
+        context.meta.set('source', journeyURL.href);
+      }
+      await markdown.load(context);
+    },
+  },
   schema: z.object({
     title: z.string().min(1),
     short: z.string().optional(),
