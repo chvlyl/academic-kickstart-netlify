@@ -1,7 +1,7 @@
 [
   {
     "slug": "scholar-p5f9quxv20ec",
-    "title": "Development and validation of generative-model-derived synthetic cohorts for outcome prediction and comparative effectiveness research in chronic lymphocytic leukemia (CLL)",
+    "title": "Development and Validation of Generative-Model-Derived Synthetic Cohorts for Outcome Prediction and Comparative Effectiveness Research in Chronic Lymphocytic Leukemia (CLL)",
     "authors": [
       "Talha Munir",
       "Paolo Sportoletti",
@@ -24,7 +24,7 @@
       "Mazyar Shadman"
     ],
     "date": "2026-11-04",
-    "journal": "Blood 148, 296",
+    "journal": "Blood 148, Abstract 296",
     "paperUrl": "https://onlineprogram.hematology.org/paper-details.aspx?pid=682489",
     "codeUrl": "",
     "sources": [
@@ -64,14 +64,14 @@
   },
   {
     "slug": "scholar-1sjd4hv_s6uc",
-    "title": "MSR218 AI-ASSISTED APPROACHES FOR DEFINING LINES OF THERAPY IN ONCOLOGY REAL-WORLD DATA: AN EXPLORATORY ANALYSIS IN CHRONIC LYMPHOCYTIC LEUKEMIA",
+    "title": "AI-Assisted Approaches for Defining Lines of Therapy in Oncology Real-World Data: An Exploratory Analysis in Chronic Lymphocytic Leukemia",
     "authors": [
       "Eric Chen",
       "Catherine Fu",
       "Keri Yang"
     ],
     "date": "2026-06-01",
-    "journal": "Value in Health 29 (6), S343",
+    "journal": "Value in Health 29(6), S343 (Abstract MSR218)",
     "paperUrl": "https://www.ispor.org/heor-resources/presentations-database/presentation-cti/ispor-2026/poster-session-5-3/ai-assisted-approaches-for-defining-lines-of-therapy-in-oncology-real-world-data-an-exploratory-analysis-in-chronic-lymphocytic-leukemia",
     "codeUrl": "",
     "sources": [
@@ -85,7 +85,7 @@
   },
   {
     "slug": "scholar-euqcxrtrnyec",
-    "title": "Adapting vision foundation models for real-time ultrasound image segmentation",
+    "title": "Adapting Vision Foundation Models for Real-Time Ultrasound Image Segmentation",
     "authors": [
       "Xiaoran Zhang",
       "Eric Z Chen",
@@ -112,7 +112,7 @@
   },
   {
     "slug": "scholar-a0obverwelwc",
-    "title": "Retrieval-augmented few-shot medical image segmentation with foundation models",
+    "title": "Retrieval-Augmented Few-Shot Medical Image Segmentation with Foundation Models",
     "authors": [
       "Lin Zhao",
       "Xiao Chen",
@@ -173,7 +173,7 @@
       "Shanhui Sun"
     ],
     "date": "2025-03-31",
-    "journal": "arXiv preprint arXiv:2504.00264",
+    "journal": "arXiv:2504.00264",
     "paperUrl": "https://arxiv.org/abs/2504.00264",
     "codeUrl": "",
     "sources": [
@@ -198,7 +198,7 @@
       "Shanhui Sun"
     ],
     "date": "2025-03-31",
-    "journal": "arXiv preprint arXiv:2504.00191",
+    "journal": "arXiv:2504.00191",
     "paperUrl": "https://ieeexplore.ieee.org/abstract/document/11208162/",
     "codeUrl": "",
     "sources": [
@@ -253,7 +253,7 @@
       "Terrence Chen"
     ],
     "date": "2024-10-19",
-    "journal": "arXiv preprint arXiv:2410.14948",
+    "journal": "arXiv:2410.14948",
     "paperUrl": "https://arxiv.org/abs/2410.14948",
     "codeUrl": "",
     "sources": [
@@ -305,7 +305,7 @@
       "Shanhui Sun"
     ],
     "date": "2024-03-13",
-    "journal": "arXiv preprint arXiv:2403.08758",
+    "journal": "arXiv:2403.08758",
     "paperUrl": "https://arxiv.org/abs/2403.08758",
     "codeUrl": "",
     "sources": [
@@ -330,7 +330,7 @@
       "Shanhui Sun"
     ],
     "date": "2024-03-13",
-    "journal": "arXiv preprint arXiv:2403.08887",
+    "journal": "arXiv:2403.08887",
     "paperUrl": "https://arxiv.org/abs/2403.08887",
     "codeUrl": "",
     "sources": [
@@ -358,7 +358,7 @@
       "Shanhui Sun"
     ],
     "date": "2024-03-13",
-    "journal": "arXiv preprint arXiv:2403.08749",
+    "journal": "arXiv:2403.08749",
     "paperUrl": "https://arxiv.org/abs/2403.08749",
     "codeUrl": "",
     "sources": [
@@ -420,7 +420,7 @@
   },
   {
     "slug": "scholar-3s1wt3wchbgc",
-    "title": "From Compressed‐Sensing to Deep Learning MR: Comparative Biventricular Cardiac Function Analysis in a Patient Cohort",
+    "title": "From Compressed-Sensing to Deep Learning MR: Comparative Biventricular Cardiac Function Analysis in a Patient Cohort",
     "authors": [
       "Xianghu Yan",
       "Yi Luo",
@@ -447,7 +447,7 @@
   },
   {
     "slug": "scholar-pqnbt2bcn3wc",
-    "title": "An unsupervised framework for joint mri super resolution and gibbs artifact removal",
+    "title": "An Unsupervised Framework for Joint MRI Super Resolution and Gibbs Artifact Removal",
     "authors": [
       "Yikang Liu",
       "Eric Z Chen",
@@ -470,7 +470,7 @@
   },
   {
     "slug": "scholar-ns9cj8rnveac",
-    "title": "Truncated rank-based tests for two-part models with excessive zeros and applications to microbiome data",
+    "title": "Truncated Rank-Based Tests for Two-Part Models with Excessive Zeros and Applications to Microbiome Data",
     "authors": [
       "Wanjie Wang",
       "Eric Chen",
@@ -501,7 +501,7 @@
       "Shanhui Sun"
     ],
     "date": "2023-01-21",
-    "journal": "arXiv preprint arXiv:2301.08868",
+    "journal": "arXiv:2301.08868",
     "paperUrl": "https://scholar.google.com/scholar?cluster=11453412303917859314&hl=en&oi=scholarr",
     "codeUrl": "",
     "sources": [
@@ -525,7 +525,7 @@
       "Shanhui Sun"
     ],
     "date": "2023-01-03",
-    "journal": "arXiv preprint arXiv:2301.01355",
+    "journal": "arXiv:2301.01355",
     "paperUrl": "https://arxiv.org/abs/2301.01355",
     "codeUrl": "",
     "sources": [
@@ -539,7 +539,7 @@
   },
   {
     "slug": "scholar-yd5ifk8b50cc",
-    "title": "Deep learning acceleration and reconstruction for single-channel signals",
+    "title": "Deep Learning Acceleration and Reconstruction for Single-Channel Signals",
     "authors": [
       "Yongquan Ye",
       "Zhongqi Zhang",
@@ -549,7 +549,7 @@
       "Jian Xu"
     ],
     "date": "2023",
-    "journal": "the annual meeting of ISMRM. Toronto, ON, Canada.[Google Scholar]",
+    "journal": "ISMRM Annual Meeting, Abstract 4040",
     "paperUrl": "https://archive.ismrm.org/2023/4040.html",
     "codeUrl": "",
     "sources": [
@@ -563,7 +563,7 @@
   },
   {
     "slug": "scholar-cfhs6hbyz2cc",
-    "title": "Real-time MRI using deep learning in gastroesophageal reflux disease: a feasibility study",
+    "title": "Real-Time MRI Using Deep Learning in Gastroesophageal Reflux Disease: A Feasibility Study",
     "authors": [
       "Qing Liu",
       "Qi Liu",
@@ -619,7 +619,7 @@
   },
   {
     "slug": "scholar-70eg2saeizsc",
-    "title": "JoJoNet: Joint-contrast and Joint-sampling-and-reconstruction Network for Multi-contrast MRI",
+    "title": "JoJoNet: Joint-Contrast and Joint-Sampling-and-Reconstruction Network for Multi-Contrast MRI",
     "authors": [
       "Lin Zhao",
       "Xiao Chen",
@@ -630,7 +630,7 @@
       "Shanhui Sun"
     ],
     "date": "2022-10-22",
-    "journal": "arXiv preprint arXiv:2210.12548",
+    "journal": "arXiv:2210.12548",
     "paperUrl": "https://arxiv.org/abs/2210.12548",
     "codeUrl": "",
     "sources": [
@@ -672,7 +672,7 @@
   },
   {
     "slug": "scholar-nagl4sejco4c",
-    "title": "Invertible sharpening network for MRI reconstruction enhancement",
+    "title": "Invertible Sharpening Network for MRI Reconstruction Enhancement",
     "authors": [
       "Siyuan Dong",
       "Eric Z Chen",
@@ -707,7 +707,7 @@
       "Shanhui Sun"
     ],
     "date": "2022-07-21",
-    "journal": "arXiv preprint arXiv:2207.10607",
+    "journal": "arXiv:2207.10607",
     "paperUrl": "https://arxiv.org/abs/2207.10607",
     "codeUrl": "",
     "sources": [
@@ -721,7 +721,7 @@
   },
   {
     "slug": "scholar-4oulz7gr8rgc",
-    "title": "Toward clinically applicable 3-dimensional tooth segmentation via deep learning",
+    "title": "Toward Clinically Applicable 3-Dimensional Tooth Segmentation via Deep Learning",
     "authors": [
       "J Hao",
       "W Liao",
@@ -736,7 +736,7 @@
       "ZH Zhao"
     ],
     "date": "2022-03",
-    "journal": "Journal of dental research",
+    "journal": "Journal of Dental Research",
     "paperUrl": "https://journals.sagepub.com/doi/abs/10.1177/00220345211040459",
     "codeUrl": "",
     "sources": [
@@ -750,7 +750,7 @@
   },
   {
     "slug": "scholar-rgfaldjalmkc",
-    "title": "Pyramid convolutional RNN for MRI image reconstruction",
+    "title": "Pyramid Convolutional RNN for MRI Image Reconstruction",
     "authors": [
       "Eric Z Chen",
       "Puyang Wang",
@@ -773,7 +773,7 @@
   },
   {
     "slug": "scholar-35n4qogy0k4c",
-    "title": "Cascaded parallel imaging for 3D deep learning reconstruction",
+    "title": "Cascaded Parallel Imaging for 3D Deep Learning Reconstruction",
     "authors": [
       "Jingyuan Lyu",
       "Yongquan Ye",
@@ -785,7 +785,7 @@
       "Eric Z Chen"
     ],
     "date": "2022",
-    "journal": "ISMRM",
+    "journal": "ISMRM Annual Meeting, Abstract 2235",
     "paperUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7mrZzpYAAAAJ&citation_for_view=7mrZzpYAAAAJ:35N4QoGY0k4C",
     "codeUrl": "",
     "sources": [
@@ -799,7 +799,7 @@
   },
   {
     "slug": "scholar-vv6vv6tmywmc",
-    "title": "Accelerated Multiband Cine Cardiac Magnetic Resonance Imaging using Deep Learning",
+    "title": "Accelerated Multiband Cine Cardiac Magnetic Resonance Imaging Using Deep Learning",
     "authors": [
       "Xiao Chen",
       "Yuan Zheng",
@@ -811,7 +811,7 @@
       "Shanhui Sun"
     ],
     "date": "2022",
-    "journal": "ISMRM",
+    "journal": "ISMRM Annual Meeting, Abstract 1758",
     "paperUrl": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7mrZzpYAAAAJ&citation_for_view=7mrZzpYAAAAJ:vV6vV6tmYwMC",
     "codeUrl": "",
     "sources": [
@@ -838,7 +838,7 @@
       "Shanhui Sun"
     ],
     "date": "2021-05-17",
-    "journal": "arXiv preprint arXiv:2105.08163",
+    "journal": "arXiv:2105.08163",
     "paperUrl": "https://arxiv.org/abs/2105.08163",
     "codeUrl": "",
     "sources": [
@@ -866,7 +866,7 @@
       "Shanhui Sun"
     ],
     "date": "2021-05-17",
-    "journal": "arXiv preprint arXiv:2105.08157",
+    "journal": "arXiv:2105.08157",
     "paperUrl": "https://arxiv.org/abs/2105.08157",
     "codeUrl": "",
     "sources": [
@@ -880,7 +880,7 @@
   },
   {
     "slug": "scholar-yfjsv_pbgbyc",
-    "title": "Multi-scale neural odes for 3d medical image registration",
+    "title": "Multi-Scale Neural ODEs for 3D Medical Image Registration",
     "authors": [
       "Junshen Xu",
       "Eric Z Chen",
@@ -889,7 +889,7 @@
       "Shanhui Sun"
     ],
     "date": "2021",
-    "journal": "Medical Image Computing and Computer Assisted Intervention–MICCAI 2021: 24th International Conference, Strasbourg, France, September 27–October 1, 2021, Proceedings, Part IV 24",
+    "journal": "International Conference on Medical Image Computing and Computer-Assisted Intervention",
     "paperUrl": "https://link.springer.com/chapter/10.1007/978-3-030-87202-1_21",
     "codeUrl": "",
     "sources": [
@@ -903,7 +903,7 @@
   },
   {
     "slug": "scholar-o3naxmp0mmsc",
-    "title": "Evaluation of the robustness of learned MR image reconstruction to systematic deviations between training and test data for the models from the fastMRI challenge",
+    "title": "Evaluation of the Robustness of Learned MR Image Reconstruction to Systematic Deviations between Training and Test Data for the Models from the fastMRI Challenge",
     "authors": [
       "Patricia M Johnson",
       "Geunu Jeong",
@@ -948,7 +948,7 @@
       "Florian Knoll"
     ],
     "date": "2021",
-    "journal": "Machine Learning for Medical Image Reconstruction: 4th International Workshop, MLMIR 2021, Held in Conjunction with MICCAI 2021, Strasbourg, France, October 1, 2021, Proceedings 4",
+    "journal": "International Workshop on Machine Learning for Medical Image Reconstruction (MLMIR)",
     "paperUrl": "https://link.springer.com/chapter/10.1007/978-3-030-88552-6_3",
     "codeUrl": "",
     "sources": [
@@ -973,7 +973,7 @@
       "Shanhui Sun"
     ],
     "date": "2021",
-    "journal": "Statistical Atlases and Computational Models of the Heart. M&Ms and EMIDEC Challenges: 11th International Workshop, STACOM 2020, Held in Conjunction with MICCAI 2020, Lima, Peru, October 4, 2020, Revised Selected Papers 11",
+    "journal": "International Workshop on Statistical Atlases and Computational Models of the Heart (STACOM 2020)",
     "paperUrl": "https://link.springer.com/chapter/10.1007/978-3-030-68107-4_5",
     "codeUrl": "",
     "sources": [
@@ -987,7 +987,7 @@
   },
   {
     "slug": "scholar-dfsifkjdrg4c",
-    "title": "Clinically applicable system for 3D teeth segmentation in intraoral scans using deep learning",
+    "title": "Clinically Applicable System for 3D Teeth Segmentation in Intraoral Scans Using Deep Learning",
     "authors": [
       "Jin Hao",
       "Wen Liao",
@@ -1009,7 +1009,7 @@
       "Zhihe Zhao"
     ],
     "date": "2020-11-10",
-    "journal": "",
+    "journal": "Research Square",
     "paperUrl": "https://assets-eu.researchsquare.com/files/rs-103285/v1_covered.pdf",
     "codeUrl": "",
     "sources": [
@@ -1023,7 +1023,7 @@
   },
   {
     "slug": "scholar-m3nemzrmikic",
-    "title": "Mitochondrial dysfunction in inflammatory bowel disease alters intestinal epithelial metabolism of hepatic acylcarnitines",
+    "title": "Mitochondrial Dysfunction in Inflammatory Bowel Disease Alters Intestinal Epithelial Metabolism of Hepatic Acylcarnitines",
     "authors": [
       "Sarah A Smith",
       "Sayaka A Ogawa",
@@ -1072,7 +1072,7 @@
       "Hanchao Yu"
     ],
     "date": "2020-10-02",
-    "journal": "Machine Learning in Medical Imaging: 11th International Workshop, MLMI 2020, Held in Conjunction with MICCAI 2020, Lima, Peru, October 4, 2020, Proceedings",
+    "journal": "International Workshop on Machine Learning in Medical Imaging (MLMI)",
     "paperUrl": "https://books.google.com/books?hl=en&lr=&id=mbcAEAAAQBAJ&oi=fnd&pg=PA150&dq=info:AuvJWyMsz0sJ:scholar.google.com&ots=8w6erE7dF5&sig=6jygjZNeoo2n9jNkOhRWPJ6-Jsk",
     "codeUrl": "",
     "sources": [
@@ -1086,7 +1086,7 @@
   },
   {
     "slug": "scholar-k_ijm867u9cc",
-    "title": "Anatomy-aware cardiac motion estimation",
+    "title": "Anatomy-Aware Cardiac Motion Estimation",
     "authors": [
       "Pingjun Chen",
       "Xiao Chen",
@@ -1096,7 +1096,7 @@
       "Shanhui Sun"
     ],
     "date": "2020-09-29",
-    "journal": "International workshop on machine learning in medical imaging",
+    "journal": "International Workshop on Machine Learning in Medical Imaging (MLMI)",
     "paperUrl": "https://link.springer.com/chapter/10.1007/978-3-030-59861-7_16",
     "codeUrl": "",
     "sources": [
@@ -1121,7 +1121,7 @@
       "Shanhui Sun"
     ],
     "date": "2020-08-12",
-    "journal": "arXiv preprint arXiv:2008.05044; ISMRM",
+    "journal": "arXiv:2008.05044 · ISMRM Annual Meeting, Abstract 3588",
     "paperUrl": "https://arxiv.org/abs/2008.05044",
     "codeUrl": "",
     "sources": [
@@ -1140,14 +1140,14 @@
   },
   {
     "slug": "scholar-r0bpntzqjg4c",
-    "title": "MRI image reconstruction via learning optimization using neural ODEs",
+    "title": "MRI Image Reconstruction via Learning Optimization Using Neural ODEs",
     "authors": [
       "Eric Z Chen",
       "Terrence Chen",
       "Shanhui Sun"
     ],
     "date": "2020",
-    "journal": "Medical Image Computing and Computer Assisted Intervention–MICCAI 2020: 23rd International Conference, Lima, Peru, October 4–8, 2020, Proceedings, Part II 23",
+    "journal": "International Conference on Medical Image Computing and Computer-Assisted Intervention",
     "paperUrl": "https://link.springer.com/chapter/10.1007/978-3-030-59713-9_9",
     "codeUrl": "",
     "sources": [
@@ -1161,7 +1161,7 @@
   },
   {
     "slug": "scholar-dhfuzr0502qc",
-    "title": "Pyramid convolutional RNN for MRI reconstruction",
+    "title": "Pyramid Convolutional RNN for MRI Reconstruction",
     "authors": [
       "Puyang Wang",
       "Eric Z Chen",
@@ -1170,7 +1170,7 @@
       "Shanhui Sun"
     ],
     "date": "2019-12",
-    "journal": "arXiv preprint arXiv:1912.00543",
+    "journal": "arXiv:1912.00543",
     "paperUrl": "https://www.researchgate.net/profile/Puyang-Wang-2/publication/337702951_Pyramid_Convolutional_RNN_for_MRI_Reconstruction/links/5f4433b7299bf13404eef2ce/Pyramid-Convolutional-RNN-for-MRI-Reconstruction.pdf",
     "codeUrl": "",
     "sources": [
@@ -1194,7 +1194,7 @@
       "Hongda Jiang"
     ],
     "date": "2019-07-23",
-    "journal": "2019 41st Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)",
+    "journal": "Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)",
     "paperUrl": "https://ieeexplore.ieee.org/abstract/document/8857773/",
     "codeUrl": "",
     "sources": [
@@ -1208,7 +1208,7 @@
   },
   {
     "slug": "scholar-mvmsd5a6bfqc",
-    "title": "From Deep Learning Towards Finding Skin Lesion Biomarkers",
+    "title": "From Deep Learning towards Finding Skin Lesion Biomarkers",
     "authors": [
       "Xiaoxiao Li",
       "Junyan Wu",
@@ -1216,7 +1216,7 @@
       "Hongda Jiang"
     ],
     "date": "2019-07-23",
-    "journal": "2019 41st Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)",
+    "journal": "Annual International Conference of the IEEE Engineering in Medicine and Biology Society (EMBC)",
     "paperUrl": "https://ieeexplore.ieee.org/abstract/document/8857334/",
     "codeUrl": "",
     "sources": [
@@ -1240,7 +1240,7 @@
       "Junyan Wu"
     ],
     "date": "2019-04-08",
-    "journal": "2019 IEEE 16th International Symposium on Biomedical Imaging (ISBI 2019)",
+    "journal": "IEEE International Symposium on Biomedical Imaging (ISBI)",
     "paperUrl": "https://ieeexplore.ieee.org/abstract/document/8759483/",
     "codeUrl": "https://github.com/chvlyl/ISIC2018",
     "sources": [
@@ -1254,7 +1254,7 @@
   },
   {
     "slug": "scholar-qiv2me_5wuyc",
-    "title": "Weakly-and semi-supervised graph CNN for identifying basal cell carcinoma on pathological images",
+    "title": "Weakly- and Semi-Supervised Graph CNN for Identifying Basal Cell Carcinoma on Pathological Images",
     "authors": [
       "Junyan Wu",
       "Jia-Xing Zhong",
@@ -1264,7 +1264,7 @@
       "Limin Yu"
     ],
     "date": "2019",
-    "journal": "Graph Learning in Medical Imaging: First International Workshop, GLMI 2019, Held in Conjunction with MICCAI 2019, Shenzhen, China, October 17, 2019, Proceedings 1",
+    "journal": "International Workshop on Graph Learning in Medical Imaging (GLMI)",
     "paperUrl": "https://link.springer.com/chapter/10.1007/978-3-030-35817-4_14",
     "codeUrl": "",
     "sources": [
@@ -1288,7 +1288,7 @@
       "Limin Yu"
     ],
     "date": "2019",
-    "journal": "",
+    "journal": "GLMI 2019 Proceedings",
     "paperUrl": "https://scholarlyworks.corewellhealth.org/pathology_laboratory_medicine_books/1/",
     "codeUrl": "",
     "sources": [
@@ -1302,7 +1302,7 @@
   },
   {
     "slug": "21-arxiv",
-    "title": "What evidence does deep learning model use to classify Skin Lesions?",
+    "title": "What Evidence Does Deep Learning Model Use to Classify Skin Lesions?",
     "authors": [
       "Xiaoxiao Li",
       "Junyan Wu",
@@ -1310,7 +1310,7 @@
       "Hongda Jiang"
     ],
     "date": "2018-11-02",
-    "journal": "arXiv preprint arXiv:1811.01051",
+    "journal": "arXiv:1811.01051",
     "paperUrl": "https://arxiv.org/abs/1811.01051",
     "codeUrl": "",
     "sources": [
@@ -1324,7 +1324,7 @@
   },
   {
     "slug": "18-biorxiv",
-    "title": "Skin Lesion Classification Via Combining Deep Learning Features and Clinical Criteria Representations",
+    "title": "Skin Lesion Classification via Combining Deep Learning Features and Clinical Criteria Representations",
     "authors": [
       "Xiaoxiao Li",
       "Junyan Wu",
@@ -1396,7 +1396,7 @@
   },
   {
     "slug": "17-science-translational-medicine",
-    "title": "A role for bacterial urease in gut dysbiosis and Crohn’s disease",
+    "title": "A Role for Bacterial Urease in Gut Dysbiosis and Crohn’s Disease",
     "authors": [
       "Josephine Ni",
       "Ting-Chin David Shen",
@@ -1440,14 +1440,14 @@
   },
   {
     "slug": "16-statistics-in-biosciences",
-    "title": "A model-based approach for species abundance quantification based on shotgun metagenomic data",
+    "title": "A Model-Based Approach for Species Abundance Quantification Based on Shotgun Metagenomic Data",
     "authors": [
       "Eric Z Chen",
       "Frederic D Bushman",
       "Hongzhe Li"
     ],
     "date": "2017-06",
-    "journal": "Statistics in biosciences",
+    "journal": "Statistics in Biosciences",
     "paperUrl": "https://link.springer.com/article/10.1007/s12561-016-9148-x",
     "codeUrl": "https://github.com/chvlyl/MSSQ",
     "sources": [
@@ -1461,7 +1461,7 @@
   },
   {
     "slug": "15-bioinformatics",
-    "title": "A two-part mixed-effects model for analyzing longitudinal microbiome compositional data",
+    "title": "A Two-Part Mixed-Effects Model for Analyzing Longitudinal Microbiome Compositional Data",
     "authors": [
       "Eric Z Chen",
       "Hongzhe Li"
@@ -1481,7 +1481,7 @@
   },
   {
     "slug": "11-gut",
-    "title": "Comparative metabolomics in vegans and omnivores reveal constraints on diet-dependent gut microbiota metabolite production",
+    "title": "Comparative Metabolomics in Vegans and Omnivores Reveal Constraints on Diet-Dependent Gut Microbiota Metabolite Production",
     "authors": [
       "Gary D Wu",
       "Charlene Compher",
@@ -1555,7 +1555,7 @@
   },
   {
     "slug": "13-inflammatory-bowel-diseases",
-    "title": "Comparative Effectiveness of Nutritional and Biological Therapy in North American Children with Active Crohn's Disease",
+    "title": "Comparative Effectiveness of Nutritional and Biological Therapy in North American Children with Active Crohn’s Disease",
     "authors": [
       "Dale Lee",
       "Robert N Baldassano",
@@ -1574,7 +1574,7 @@
       "James D Lewis"
     ],
     "date": "2015-08-01",
-    "journal": "Inflammatory bowel diseases",
+    "journal": "Inflammatory Bowel Diseases",
     "paperUrl": "https://academic.oup.com/ibdjournal/article-abstract/21/8/1786/4602917",
     "codeUrl": "",
     "sources": [
@@ -1588,7 +1588,7 @@
   },
   {
     "slug": "12-plos-one",
-    "title": "Genome Wide Nucleosome Mapping for HSV-1 Shows Nucleosomes Are Deposited at Preferred Positions during Lytic Infection.",
+    "title": "Genome-Wide Nucleosome Mapping for HSV-1 Shows Nucleosomes Are Deposited at Preferred Positions during Lytic Infection",
     "authors": [
       "J Oh",
       "IF Sanders",
@@ -1602,7 +1602,7 @@
       "NW Fraser"
     ],
     "date": "2015-02-24",
-    "journal": "PloS one",
+    "journal": "PLOS ONE",
     "paperUrl": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0117471",
     "codeUrl": "",
     "sources": [
@@ -1616,7 +1616,7 @@
   },
   {
     "slug": "10-j-mol-cell-biol",
-    "title": "Genome-wide roles of Foxa2 in directing liver specification",
+    "title": "Genome-Wide Roles of Foxa2 in Directing Liver Specification",
     "authors": [
       "Chenhuan Xu",
       "Xiaowen Lu",
@@ -1635,7 +1635,7 @@
       "Xin Wang"
     ],
     "date": "2012-12-01",
-    "journal": "Journal of molecular cell biology",
+    "journal": "Journal of Molecular Cell Biology",
     "paperUrl": "https://academic.oup.com/jmcb/article-abstract/4/6/420/849686",
     "codeUrl": "",
     "sources": [
@@ -1649,7 +1649,7 @@
   },
   {
     "slug": "6-clin-chem",
-    "title": "Nonhematopoietically derived DNA is shorter than hematopoietically derived DNA in plasma: a transplantation model",
+    "title": "Nonhematopoietically Derived DNA Is Shorter than Hematopoietically Derived DNA in Plasma: A Transplantation Model",
     "authors": [
       "Yama WL Zheng",
       "KC Allen Chan",
@@ -1667,7 +1667,7 @@
       "YM Dennis Lo"
     ],
     "date": "2012-03-01",
-    "journal": "Clinical chemistry",
+    "journal": "Clinical Chemistry",
     "paperUrl": "https://academic.oup.com/clinchem/article-abstract/58/3/549/5620570",
     "codeUrl": "",
     "sources": [
@@ -1694,7 +1694,7 @@
       "Huating Wang"
     ],
     "date": "2012-02-01",
-    "journal": "PLoS ONE",
+    "journal": "PLOS ONE",
     "paperUrl": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0027596",
     "codeUrl": "",
     "sources": [
@@ -1708,7 +1708,7 @@
   },
   {
     "slug": "8-ieee-bibmw",
-    "title": "Genome-wide identification of TF-miRNA regulatory networks in myogenesis",
+    "title": "Genome-Wide Identification of TF-miRNA Regulatory Networks in Myogenesis",
     "authors": [
       "Leina Lu",
       "Liang Zhou",
@@ -1721,7 +1721,7 @@
       "Huating Wang"
     ],
     "date": "2011-11-12",
-    "journal": "2011 IEEE International Conference on Bioinformatics and Biomedicine Workshops (BIBMW)",
+    "journal": "IEEE International Conference on Bioinformatics and Biomedicine Workshops (BIBMW)",
     "paperUrl": "https://ieeexplore.ieee.org/abstract/document/6112512/",
     "codeUrl": "",
     "sources": [
@@ -1735,7 +1735,7 @@
   },
   {
     "slug": "5-plos-one",
-    "title": "Noninvasive prenatal diagnosis of fetal trisomy 18 and trisomy 13 by maternal plasma DNA sequencing",
+    "title": "Noninvasive Prenatal Diagnosis of Fetal Trisomy 18 and Trisomy 13 by Maternal Plasma DNA Sequencing",
     "authors": [
       "Eric Z Chen",
       "Rossa WK Chiu",
@@ -1767,7 +1767,7 @@
       "YM Dennis Lo"
     ],
     "date": "2011-07-06",
-    "journal": "PloS one",
+    "journal": "PLOS ONE",
     "paperUrl": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0021791",
     "codeUrl": "",
     "sources": [
@@ -1781,7 +1781,7 @@
   },
   {
     "slug": "4-plos-one",
-    "title": "SFRS7-mediated splicing of tau exon 10 is directly regulated by STOX1A in glial cells",
+    "title": "SFRS7-Mediated Splicing of Tau Exon 10 Is Directly Regulated by STOX1A in Glial Cells",
     "authors": [
       "Daan Van Abel",
       "Dennis R Hölzel",
@@ -1796,7 +1796,7 @@
       "Cees BM Oudejans"
     ],
     "date": "2011-07-06",
-    "journal": "PloS one",
+    "journal": "PLOS ONE",
     "paperUrl": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0021994",
     "codeUrl": "",
     "sources": [
@@ -1810,7 +1810,7 @@
   },
   {
     "slug": "7-ieee-bibmw",
-    "title": "Methy-Pipe: an integrated bioinformatics data analysis pipeline for whole genome methylome analysis",
+    "title": "Methy-Pipe: An Integrated Bioinformatics Data Analysis Pipeline for Whole Genome Methylome Analysis",
     "authors": [
       "Peiyong Jiang",
       "Xiaoxi Sun",
@@ -1821,7 +1821,7 @@
       "Hao Sun"
     ],
     "date": "2010-12-18",
-    "journal": "2010 IEEE International Conference on Bioinformatics and Biomedicine Workshops (BIBMW)",
+    "journal": "IEEE International Conference on Bioinformatics and Biomedicine Workshops (BIBMW)",
     "paperUrl": "https://ieeexplore.ieee.org/abstract/document/5703866/",
     "codeUrl": "",
     "sources": [
@@ -1835,7 +1835,7 @@
   },
   {
     "slug": "3-sci-transl-med",
-    "title": "Maternal plasma DNA sequencing reveals the genome-wide genetic and mutational profile of the fetus",
+    "title": "Maternal Plasma DNA Sequencing Reveals the Genome-Wide Genetic and Mutational Profile of the Fetus",
     "authors": [
       "YM Dennis Lo",
       "KC Allen Chan",
@@ -1864,7 +1864,7 @@
   },
   {
     "slug": "2-genome-res",
-    "title": "Genome-wide mapping of SMAD target genes reveals the role of BMP signaling in embryonic stem cell fate determination",
+    "title": "Genome-Wide Mapping of SMAD Target Genes Reveals the Role of BMP Signaling in Embryonic Stem Cell Fate Determination",
     "authors": [
       "Teng Fei",
       "Kai Xia",
@@ -1879,7 +1879,7 @@
       "Ye-Guang Chen"
     ],
     "date": "2010-01-01",
-    "journal": "Genome research",
+    "journal": "Genome Research",
     "paperUrl": "https://genome.cshlp.org/content/20/1/36",
     "codeUrl": "",
     "sources": [
@@ -1893,7 +1893,7 @@
   },
   {
     "slug": "1-developmental-systems-biology",
-    "title": "Developmental systems biology flourishing on new technologies",
+    "title": "Developmental Systems Biology Flourishing on New Technologies",
     "authors": [
       "Jing-Dong J Han",
       "Yi Liu",
