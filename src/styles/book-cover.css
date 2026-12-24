@@ -258,7 +258,6 @@
   color: var(--muted);
   text-wrap: pretty;
 }
-.edition .edition-status,
 .edition .see-book {
   display: inline-flex;
   align-items: center;
@@ -267,10 +266,6 @@
   font-size: 14px;
   line-height: 1.45;
   align-self: end;
-}
-.edition .edition-status {
-  color: var(--muted);
-  font: italic 15px/1.4 var(--roman);
 }
 .edition .see-book {
   gap: 7px;
@@ -346,8 +341,5 @@
   .edition h3 small {
     font-size: 13px;
     margin-left: 1px;
-  }
-  .edition .edition-status {
-    font-size: 14px;
   }
 }

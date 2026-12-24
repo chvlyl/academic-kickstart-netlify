@@ -13,7 +13,6 @@ const { listing, url } = book;
     <h3>{listing.title} <small>by {book.author}</small></h3>
     <p class="edition-subtitle">{listing.subtitle}</p>
     <p class="edition-summary">{listing.description}</p>
-    <p class="edition-status">{listing.status}</p>
   </div>
   <div class="edition" lang={book.lang}>
     <a class="mini" aria-label={book.title} href={url}><Cover book={book} /></a>
