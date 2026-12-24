@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from 'node:path';
 
 const source = process.env.CHASING_DREAMS_ZH;
+const pharma = process.env.AI_FOR_PHARMA_ZH;
 const base = 'books/my-ai-journey/';
 const root = lang => lang === 'zh' ? source : join(source, '..', 'en');
 const check = (value, reason) => { if (!value) throw new Error(reason); };
@@ -15,8 +16,19 @@ function sections(bytes) {
 }
 
 // Read only regular, committed blobs. No repository metadata or workflow enters the reader.
-function prepare() {
-  const git = (...args) => execFileSync('git', ['-C', '.book-input', ...args], { maxBuffer: 32 * 1024 * 1024 });
+function checkJackets(data) {
+  const exact = (obj, keys) => Object.keys(obj).sort().join() === keys.sort().join();
+  const fields = ['title', 'subtitle', 'shelfNote'];
+  check(data.coverOnly === true && exact(data, ['coverOnly', ...fields, 'author', 'englishCover'])
+    && exact(data.englishCover, [...fields]), 'Only cover data and shelf notes are allowed');
+  for (const value of [data.author, ...fields.flatMap(key => [data[key], data.englishCover[key]])]) {
+    check(typeof value === 'string' && value.trim() && value.length <= 120 && !/[<>\r\n]/.test(value), 'Invalid jacket text');
+  }
+}
+
+function prepare(jackets = false) {
+  const directory = jackets ? '.pharma-input' : '.book-input';
+  const git = (...args) => execFileSync('git', ['-C', directory, ...args], { maxBuffer: 32 * 1024 * 1024 });
   const head = git('rev-parse', 'HEAD').toString().trim();
   check(head === git('rev-parse', 'refs/remotes/origin/publish').toString().trim(), 'Wrong release branch');
   const files = new Map();
@@ -25,7 +37,7 @@ function prepare() {
     check(match, 'Unsafe release file type');
     files.set(match[2], match[1]);
   }
-  files.delete('.github/workflows/publish.yml');
+  if (!jackets) files.delete('.github/workflows/publish.yml');
   function copy(lang, name) {
     const key = 'manuscript/' + lang + '/' + name;
     const oid = files.get(key);
@@ -33,8 +45,18 @@ function prepare() {
     files.delete(key);
     const bytes = git('cat-file', 'blob', oid);
     check(bytes.length, 'Empty release file');
-    writeFileSync(join(root(lang), name), bytes, { flag: 'wx' });
+    writeFileSync(join(jackets ? pharma : root(lang), name), bytes, { flag: 'wx' });
     return bytes;
+  }
+  if (jackets) {
+    mkdirSync(pharma, { recursive: true });
+    checkJackets(JSON.parse(copy('zh', 'book.json')));
+    const png = copy('zh', 'cover.png');
+    check(png.subarray(0,8).toString('hex') === '89504e470d0a1a0a'
+      && png.subarray(-8).toString('hex') === '49454e44ae426082', 'Invalid cover');
+    check(!files.size, 'Unexpected release files');
+    console.log('Verified artwork and bilingual cover text', head);
+    return;
   }
   mkdirSync(join(source, '..'), { recursive: true });
   const languages = files.has('manuscript/en/book.json') ? ['zh', 'en'] : ['zh'];
@@ -85,9 +107,21 @@ function verify() {
     }
     console.log('Verified all routes and search entries for', lang, ids.length, 'sections');
   }
+  const data = JSON.parse(readFileSync(join(pharma,'book.json')));
+  if (process.env.GITHUB_ACTIONS || data.coverOnly) checkJackets(data);
+  for (const file of ['dist/index.html','dist/books/index.html']) {
+    const html = readFileSync(file, 'utf8');
+    const pair = html.match(/<section\b[^>]*id="ai-for-pharma"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    check(pair && !/<(?:a|button)\b|\b(?:href|onclick|tabindex)=/i.test(pair), 'Expected static covers only');
+    check([data.title, data.subtitle, data.shelfNote, data.englishCover.title, data.englishCover.subtitle, data.englishCover.shelfNote]
+      .every(value => pair.includes(value)), 'Missing cover text or shelf note');
+    check(!html.includes('/books/ai-for-pharma/'), 'Unexpected draft link');
+    check(!html.includes('A FIELD GUIDE TO PHARMA'), 'Unexpected jacket heading');
+  }
   function scan(dir) {
     for (const entry of readdirSync(join('dist', dir), { withFileTypes: true })) {
       const file = dir + entry.name;
+      check(!file.startsWith('books/ai-for-pharma/'), 'Unexpected draft book route');
       const attribution = file === 'icons/README.md' && entry.isFile()
         && readFileSync('dist/' + file).equals(readFileSync('public/' + file));
       check(attribution || (!entry.isSymbolicLink() && !/(^|\/)(?:\.git[^/]*|\.env[^/]*|drafts|manuscript|translation|sections|book\.json|state\.json|glossary)(\/|$)|\.mdx?$|\.map$/i.test(file)),
@@ -102,7 +136,7 @@ function verify() {
       }
       const bytes = readFileSync(join('dist', file));
       for (const marker of ['PRIVATE_CANARY', 'manuscript/zh/', 'manuscript/en/', 'translation/state.json',
-        'translation/glossary.md', '.book-input/', '/Users/', 'github_pat_']) {
+        'translation/glossary.md', '.book-input/', '.pharma-input/', '/Users/', 'github_pat_']) {
         check(!bytes.includes(marker), 'Private marker or unpublished edition in output');
       }
     }
@@ -112,8 +146,8 @@ function verify() {
 }
 
 try {
-  check(source, 'External release required');
-  if (process.argv[2] === 'prepare') prepare();
+  check(source && pharma, 'Both external releases required');
+  if (process.argv[2] === 'prepare') { prepare(); prepare(true); }
   else if (process.argv[2] === 'verify') verify();
   else throw new Error('Expected prepare or verify');
 } catch (error) {

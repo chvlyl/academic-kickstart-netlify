@@ -41,7 +41,7 @@ export function otherEdition(book: Edition) {
   return book.language === 'zh' ? englishEdition : chineseEdition;
 }
 
-export async function coverImage(book: Edition) {
+export async function coverImage(book: Pick<Edition, 'artwork'>) {
   return (await getImage({ src: book.artwork, width: 1200, format: 'webp', quality: 86 })).src;
 }
 

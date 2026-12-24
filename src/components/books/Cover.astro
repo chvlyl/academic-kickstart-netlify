@@ -3,13 +3,13 @@ import { coverImage, type Edition } from '../../lib/books';
 import '../../styles/book-cover.css';
 
 interface Props {
-  book: Edition;
+  book: Pick<Edition, 'id' | 'lang' | 'title' | 'subtitle' | 'author' | 'artwork'>;
   copy?: Pick<Edition, 'lang' | 'title' | 'subtitle'>;
 }
 const { book, copy = book } = Astro.props;
 const image = await coverImage(book);
 ---
-<div class="volume" aria-hidden="true" lang={copy.lang}>
+<div class="volume" data-book={book.id === 'ai-for-pharma' ? book.id : undefined} aria-hidden="true" lang={copy.lang}>
   <div class="jacket">
     <div class="jacket-copy">
       <strong>{copy.title}</strong>

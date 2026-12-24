@@ -1,4 +1,5 @@
 ---
+import PharmaCovers from '../../components/books/PharmaCovers.astro';
 import { chineseEdition } from '../../lib/books';
 import Layout from '../../components/books/Layout.astro';
 import Card from '../../components/books/Card.astro';
@@ -7,5 +8,6 @@ import Card from '../../components/books/Card.astro';
   <main class="container shelf" id="main">
     <h1>Books</h1>
     <Card book={chineseEdition} />
+    <PharmaCovers />
   </main>
 </Layout>

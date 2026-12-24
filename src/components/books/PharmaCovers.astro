@@ -1,0 +1,29 @@
+---
+import { z } from 'astro/zod';
+import raw from '@pharma/book.json?raw';
+import artwork from '@pharma/cover.png';
+import Cover from './Cover.astro';
+import '../../styles/pharma.css';
+
+const text = z.string().min(1);
+const label = z.object({ title: text, subtitle: text, shelfNote: text });
+const jackets = import.meta.env.HAS_PHARMA
+  ? label.extend({ author: text, englishCover: label }).parse(JSON.parse(raw))
+  : undefined;
+const covers = jackets ? (['en', 'zh-Hans'] as const).map(lang => ({
+  ...label.parse(lang === 'en' ? jackets.englishCover : jackets),
+  author: jackets.author, lang, id: 'ai-for-pharma', artwork,
+})) : [];
+---
+{covers.length > 0 && (
+  <section class="book-pair pharma-pair" id="ai-for-pharma">
+    {covers.map(book => (
+      <div class="edition" lang={book.lang}>
+        <div class="mini"><Cover book={book} /></div>
+        <h3>{book.title} <small>{book.lang === 'en' ? 'by ' + book.author : book.author + ' 著'}</small></h3>
+        <p class="edition-subtitle">{book.subtitle}</p>
+        <p class="edition-summary">{book.shelfNote}</p>
+      </div>
+    ))}
+  </section>
+)}

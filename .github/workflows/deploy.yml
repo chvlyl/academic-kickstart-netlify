@@ -55,7 +55,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
-            [[ "$BOOK" == my-ai-journey ]]
+            [[ "$BOOK" == my-ai-journey || "$BOOK" == ai-for-pharma ]]
             [[ "$OPERATION" == verify || "$OPERATION" == deploy ]]
             [[ -z "$RELEASE" || "$RELEASE" =~ ^[0-9a-f]{40}$ ]]
           fi
@@ -68,6 +68,15 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
           path: .book-input
+      - name: Fetch the fixed pharma release
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: chvlyl/AIforPharm
+          ssh-key: ${{ secrets.AIFORPHARM_READ_KEY }}
+          ref: refs/heads/publish
+          fetch-depth: 1
+          persist-credentials: false
+          path: .pharma-input
       - name: Read GitHub Pages configuration
         id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
@@ -80,12 +89,16 @@ jobs:
           RELEASE: ${{ inputs.release }}
         run: |
           set -euo pipefail
-          actual=$(git -C .book-input rev-parse HEAD)
+          input=.book-input
+          if [[ "${{ inputs.book == 'ai-for-pharma' }}" == true ]]; then input=.pharma-input; fi
+          actual=$(git -C "$input" rev-parse HEAD)
           if [[ -n "$RELEASE" && "$RELEASE" != "$actual" ]]; then
             echo "Superseded notification. Building the current release instead."
           fi
           export CHASING_DREAMS_ZH="$RUNNER_TEMP/checked-book/zh"
+          export AI_FOR_PHARMA_ZH="$RUNNER_TEMP/checked-pharma/zh"
           node scripts/check-release.mjs prepare
+          echo "AI_FOR_PHARMA_ZH=$AI_FOR_PHARMA_ZH" >> "$GITHUB_ENV"
           echo "CHASING_DREAMS_ZH=$CHASING_DREAMS_ZH" >> "$GITHUB_ENV"
       - name: Check, build and scan static output
         env:
@@ -97,7 +110,18 @@ jobs:
           npm run check > "$RUNNER_TEMP/check.log" 2>&1 || { echo "Astro check failed"; exit 1; }
           npm run build > "$RUNNER_TEMP/build.log" 2>&1 || { echo "Astro build failed"; exit 1; }
           node scripts/check-release.mjs verify
-      - name: Confirm both branch tips before upload
+      - name: Check current pharma tip
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: chvlyl/AIforPharm
+          ssh-key: ${{ secrets.AIFORPHARM_READ_KEY }}
+          ref: refs/heads/publish
+          fetch-depth: 1
+          persist-credentials: false
+          path: .pharma-tip
+          sparse-checkout: manuscript/zh/book.json
+          sparse-checkout-cone-mode: false
+      - name: Confirm all three branch tips before upload
         id: current
         env:
           GH_TOKEN: ${{ secrets.BOOKS_READ_TOKEN }}
@@ -107,7 +131,7 @@ jobs:
           set -euo pipefail
           book=$(gh api repos/chvlyl/MyAIJourney/git/ref/heads/publish --jq .object.sha)
           site=$(GH_TOKEN="$SITE_TOKEN" gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)
-          if [[ "$book" != "$(git -C .book-input rev-parse HEAD)" || "$site" != "$GITHUB_SHA" ]]; then
+          if [[ "$(git -C .pharma-tip rev-parse HEAD)" != "$(git -C .pharma-input rev-parse HEAD)" || "$book" != "$(git -C .book-input rev-parse HEAD)" || "$site" != "$GITHUB_SHA" ]]; then
             echo "Superseded build. Skipping upload and deployment."
             exit 0
           fi

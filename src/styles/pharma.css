@@ -1,0 +1,21 @@
+/* Keep each subtitle next to its title when only the English title wraps. */
+.pharma-pair .edition {
+  grid-row: auto;
+  grid-template-rows: repeat(3, auto);
+  align-content: center;
+}
+.volume[data-book="ai-for-pharma"] .jacket {
+  background: #002824;
+}
+.volume[data-book="ai-for-pharma"] .art {
+  inset: 26% 0 auto;
+  aspect-ratio: 1;
+}
+.volume[data-book="ai-for-pharma"][lang="en"] .jacket-copy {
+  top: 8.4%;
+}
+.volume[data-book="ai-for-pharma"][lang="en"] .jacket-copy strong {
+  font-size: 9.45cqw;
+  line-height: 1.1;
+  text-wrap: balance;
+}

@@ -6,3 +6,6 @@ dist/
 .superdesign/
 .claude/
 .book-input/
+
+.pharma-input/
+.pharma-tip/
