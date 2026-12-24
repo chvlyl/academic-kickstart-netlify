@@ -1,5 +1,89 @@
 [
   {
+    "slug": "scholar-p5f9quxv20ec",
+    "title": "Development and validation of generative-model-derived synthetic cohorts for outcome prediction and comparative effectiveness research in chronic lymphocytic leukemia (CLL)",
+    "authors": [
+      "Talha Munir",
+      "Paolo Sportoletti",
+      "Leyla Mohseninejad",
+      "Sheng Xu",
+      "Igor Chebuniaev",
+      "Samuel Aballéa",
+      "Rami Zouari",
+      "Noemi Kreif",
+      "Mondher Toumi",
+      "Lianne Barnieh",
+      "Marcus Lefebure",
+      "Rhys Williams",
+      "Remus Vezan",
+      "Eric Chen",
+      "Iwona Hus",
+      "Anne-Sophie Michallet",
+      "Annamaria Frustaci",
+      "Loïc Ysebaert",
+      "Mazyar Shadman"
+    ],
+    "date": "2026-11-04",
+    "journal": "Blood 148, 296",
+    "paperUrl": "https://onlineprogram.hematology.org/paper-details.aspx?pid=682489",
+    "codeUrl": "",
+    "sources": [
+      {
+        "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7mrZzpYAAAAJ&citation_for_view=7mrZzpYAAAAJ:P5F9QuxV20EC",
+        "date": "2026/11/4",
+        "journal": "Blood"
+      }
+    ],
+    "checkedAt": "2026-12-24"
+  },
+  {
+    "slug": "scholar-chsyglwdkrkc",
+    "title": "MultiViewDx: Evidence-Linked Multi-View Clinical Diagnosis",
+    "authors": [
+      "Junda Wang",
+      "Zonghai Yao",
+      "Yujan Ting",
+      "Eric Z Chen",
+      "Hieu Tran",
+      "Hong Yu",
+      "Weijing Huang",
+      "Terrence Chen"
+    ],
+    "date": "2026-10-13",
+    "journal": "Transactions of the Association for Computational Linguistics 14, 2528–2554",
+    "paperUrl": "https://aclanthology.org/2026.tacl-1.117/",
+    "codeUrl": "https://github.com/believewhat/MultiViewDx",
+    "sources": [
+      {
+        "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7mrZzpYAAAAJ&citation_for_view=7mrZzpYAAAAJ:CHSYGLWDkRkC",
+        "date": "2026/10/13",
+        "journal": "Transactions of the Association for Computational Linguistics"
+      }
+    ],
+    "checkedAt": "2026-12-24"
+  },
+  {
+    "slug": "scholar-1sjd4hv_s6uc",
+    "title": "MSR218 AI-ASSISTED APPROACHES FOR DEFINING LINES OF THERAPY IN ONCOLOGY REAL-WORLD DATA: AN EXPLORATORY ANALYSIS IN CHRONIC LYMPHOCYTIC LEUKEMIA",
+    "authors": [
+      "Eric Chen",
+      "Catherine Fu",
+      "Keri Yang"
+    ],
+    "date": "2026-06-01",
+    "journal": "Value in Health 29 (6), S343",
+    "paperUrl": "https://www.ispor.org/heor-resources/presentations-database/presentation-cti/ispor-2026/poster-session-5-3/ai-assisted-approaches-for-defining-lines-of-therapy-in-oncology-real-world-data-an-exploratory-analysis-in-chronic-lymphocytic-leukemia",
+    "codeUrl": "",
+    "sources": [
+      {
+        "url": "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=7mrZzpYAAAAJ&citation_for_view=7mrZzpYAAAAJ:1sJd4Hv_s6UC",
+        "date": "2026/6/1",
+        "journal": "Value in Health"
+      }
+    ],
+    "checkedAt": "2026-12-24"
+  },
+  {
     "slug": "scholar-euqcxrtrnyec",
     "title": "Adapting vision foundation models for real-time ultrasound image segmentation",
     "authors": [
