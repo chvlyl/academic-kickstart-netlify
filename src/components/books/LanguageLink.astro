@@ -7,6 +7,6 @@ const other = otherEdition(book);
 ---
 {other && (
   <a class="language-link" lang={other.lang} hreflang={other.lang} href={other.url + (slug ? slug + '/' : '')}>
-    {other.language === 'en' ? 'English' : '中文版'}
+    {other.language === 'en' ? 'English Version' : '中文版'}
   </a>
 )}
