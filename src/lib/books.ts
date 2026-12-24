@@ -1,24 +1,39 @@
 import { getCollection } from 'astro:content';
 import { getImage } from 'astro:assets';
-import journey from '@journey/book.json';
-import english from '@english/book.json';
+import { z } from 'astro/zod';
+import chineseJSON from '@journey/book.json?raw';
+import englishJSON from '@english/book.json?raw';
 import artwork from '@journey/cover.png';
 
 export const home = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
 export const shelf = home + 'books/';
 export const owner = 'Eric Zhang Chen';
 
-// Only registered editions and sections in their manifests have public routes.
-const { listing, ...chinese } = journey;
+// Validate the same external manifests that Vite watches during editing.
+const text = z.string().min(1);
+const slug = z.string().regex(/^[a-z0-9-]+$/);
+const manifest = z.object({
+  author: text, title: text, subtitle: text, description: text, summary: text, action: text,
+  opening: slug,
+  chapters: z.array(z.object({
+    number: text, name: text, sections: z.array(slug).min(1),
+  })).min(1),
+  closing: slug,
+});
+const { listing, ...chinese } = manifest.extend({
+  listing: z.object({ lang: text, title: text, subtitle: text, description: text }),
+}).parse(JSON.parse(chineseJSON));
 export const englishListing = listing;
-function edition(content: typeof chinese, language: 'zh' | 'en') {
+function edition(content: z.infer<typeof manifest>, language: 'zh' | 'en') {
   const id = 'my-ai-journey';
   const lang = language === 'zh' ? 'zh-Hans' : 'en';
   return { ...content, id, language, lang, artwork, url: `${shelf}${id}/${language}/` };
 }
 
 export const chineseEdition = edition(chinese, 'zh');
-export const englishEdition = import.meta.env.HAS_ENGLISH ? edition(english, 'en') : undefined;
+export const englishEdition = import.meta.env.HAS_ENGLISH
+  ? edition(manifest.parse(JSON.parse(englishJSON)), 'en')
+  : undefined;
 export const editions = englishEdition ? [chineseEdition, englishEdition] : [chineseEdition];
 export type Edition = ReturnType<typeof edition>;
 
