@@ -27,9 +27,9 @@ const waves = Array.from({ length: 33 }, (_, n) => {
         <p class="byline">{en ? 'by ' + book.author : <Fragment>{book.author} <small>著</small></Fragment>}</p>
         <p class="blurb">{book.description}</p>
         <div class="cta">
-          {openingUrl
-            ? <a class="primary" data-start href={openingUrl}><Icon name="book" /><span>{en ? 'Start reading' : '开始阅读'}</span></a>
-            : <a class="primary" href="#contents"><Icon name="book" /><span>{en ? 'View contents' : '查看目录'}</span></a>}
+          <a class="primary" data-start={openingUrl ? '' : undefined} href={openingUrl ?? '#contents'}>
+            <Icon name="book" /><span>{en ? 'Start reading' : '开始阅读'}</span>
+          </a>
           <slot name="language" />
         </div>
         {openingUrl && <a class="resume-note" hidden></a>}

@@ -112,11 +112,11 @@ function verify() {
   const bookRoot = 'books/ai-for-pharma/';
   const prefix = (process.env.PAGES_BASE || '/').replace(/\/$/, '') + '/' + bookRoot;
   const catalogues = [
-    { route: 'en/', lang: 'en', file: 'ai-for-pharma.en.json', action: 'View contents', jacket: data.englishCover },
-    { route: 'zh/', lang: 'zh-Hans', file: 'ai-for-pharma.json', action: '查看目录', jacket: data },
+    { route: 'en/', lang: 'en', file: 'ai-for-pharma.en.json', action: 'Read in English', jacket: data.englishCover },
+    { route: 'zh/', lang: 'zh-Hans', file: 'ai-for-pharma.json', action: '阅读中文版', jacket: data },
   ];
   const sizes = [3, 4, 12, 4, 6, 2, 4, 5];
-  for (const { route, lang, file, action, jacket } of catalogues) {
+  for (const { route, lang, file, jacket } of catalogues) {
     const en = lang === 'en';
     const text = value => typeof value === 'string' && value.trim() && value.length <= (en ? 110 : 60)
       && !/[<>\r\n]/.test(value) && /\p{Script=Han}/u.test(value) !== en;
@@ -130,7 +130,7 @@ function verify() {
     const list = page.match(/<nav class="chapters"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
     const other = catalogues.find(item => item.lang !== lang);
     check(list && page.includes('<html lang="' + lang + '"') && page.includes('<h1>' + jacket.title + '</h1>')
-      && page.includes('href="#contents"') && page.includes('>' + action + '</span>')
+      && page.includes('href="#contents"') && page.includes('<span>' + (en ? 'Start reading' : '开始阅读') + '</span>')
       && page.includes('hreflang="' + other.lang + '" href="' + prefix + other.route + '"')
       && !/data-action="search"|data-section=|data-start|<article\b/.test(page),
       'Expected a bilingual catalogue without a reader for ' + lang);
@@ -152,7 +152,8 @@ function verify() {
       const card = cards.find(item => item.startsWith(lang + '"'));
       const links = [...(card || '').matchAll(/href="([^"]+)"/g)];
       check(links.length === 3 && links.every(link => link[1] === prefix + route)
-        && [action, jacket.title, jacket.subtitle, jacket.shelfNote].every(value => card.includes(value)),
+        && card.match(/<a class="see-book"[^>]*>([^<]+)/)?.[1].trim() === action
+        && [jacket.title, jacket.subtitle, jacket.shelfNote].every(value => card.includes(value)),
         'Expected the cover, title and action to point to the contents for ' + lang);
     }
     check(!html.replaceAll(prefix + 'en/', '').replaceAll(prefix + 'zh/', '').includes('/' + bookRoot),

@@ -13,7 +13,7 @@ import '../../styles/pharma.css';
         <p class="edition-subtitle">{book.subtitle}</p>
         <p class="edition-summary">{book.shelfNote}</p>
         <a class="see-book" href={book.url} hreflang={book.lang}>
-          {book.language === 'en' ? 'View contents' : '查看目录'} <Icon name="arrow" />
+          {book.action} <Icon name="arrow" />
         </a>
       </div>
     ))}
