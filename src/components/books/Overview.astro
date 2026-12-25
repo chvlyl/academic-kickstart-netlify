@@ -1,0 +1,46 @@
+---
+import type { Edition } from '../../lib/books';
+import Cover from './Cover.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  book: Pick<Edition, 'id' | 'lang' | 'language' | 'title' | 'subtitle' | 'author' | 'artwork' | 'description'>;
+  openingUrl?: string;
+}
+const { book, openingUrl } = Astro.props;
+const en = book.language === 'en';
+const waves = Array.from({ length: 33 }, (_, n) => {
+  const t = n / 32;
+  return `M-20 ${120+190*t} C140 ${140+280*t},260 ${530-130*t},435 ${400-140*t} S725 ${70+440*t},960 ${180+220*t} S1290 ${430-430*t},1460 ${170-155*t}`;
+});
+---
+<main id="main">
+  <section class="hero">
+    <svg class="waves" viewBox="0 0 1440 480" preserveAspectRatio="none" aria-hidden="true">
+      {waves.map(d => <path d={d} />)}
+    </svg>
+    <div class="container showcase">
+      <div class="stage"><Cover book={book} /></div>
+      <div class="book-info">
+        <h1>{book.title}</h1>
+        <p class="subtitle">{book.subtitle}</p>
+        <p class="byline">{en ? 'by ' + book.author : <Fragment>{book.author} <small>著</small></Fragment>}</p>
+        <p class="blurb">{book.description}</p>
+        <div class="cta">
+          {openingUrl
+            ? <a class="primary" data-start href={openingUrl}><Icon name="book" /><span>{en ? 'Start reading' : '开始阅读'}</span></a>
+            : <a class="primary" href="#contents"><Icon name="book" /><span>{en ? 'View contents' : '查看目录'}</span></a>}
+          <slot name="language" />
+        </div>
+        {openingUrl && <a class="resume-note" hidden></a>}
+      </div>
+    </div>
+  </section>
+  <section class="container catalogue" id="contents">
+    <div class="section-head">
+      <h2>{en ? 'Contents' : '目录'}</h2>
+      <button type="button" data-action="expand"><Icon name="expand" /><span>{en ? 'Expand all' : '全部展开'}</span></button>
+    </div>
+    <slot />
+  </section>
+</main>

@@ -1,23 +1,20 @@
 ---
-import { contentsUrl, covers } from '../../lib/pharma';
+import { covers } from '../../lib/pharma';
 import Cover from './Cover.astro';
 import Icon from './Icon.astro';
 import '../../styles/pharma.css';
 ---
 {covers.length > 0 && (
-  <section class="book-pair pharma-pair" id="ai-for-pharma">
+  <section class="book-pair" id="ai-for-pharma">
     {covers.map(book => (
       <div class="edition" lang={book.lang}>
-        {book.lang === 'zh-Hans'
-          ? <a class="mini" aria-label={book.title + '目录'} href={contentsUrl}><Cover book={book} /></a>
-          : <div class="mini"><Cover book={book} /></div>}
-        <h3>{book.lang === 'zh-Hans' ? <a href={contentsUrl}>{book.title}</a> : book.title}
-          {' '}<small>{book.lang === 'en' ? 'by ' + book.author : book.author + ' 著'}</small></h3>
+        <a class="mini" aria-label={book.title} href={book.url}><Cover book={book} /></a>
+        <h3><a href={book.url}>{book.title}</a> <small>{book.language === 'en' ? 'by ' + book.author : book.author + ' 著'}</small></h3>
         <p class="edition-subtitle">{book.subtitle}</p>
         <p class="edition-summary">{book.shelfNote}</p>
-        {book.lang === 'zh-Hans' && <a class="see-book" href={contentsUrl} hreflang={book.lang}>
-          查看目录 <Icon name="arrow" />
-        </a>}
+        <a class="see-book" href={book.url} hreflang={book.lang}>
+          {book.language === 'en' ? 'View contents' : '查看目录'} <Icon name="arrow" />
+        </a>
       </div>
     ))}
   </section>

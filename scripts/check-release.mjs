@@ -109,40 +109,62 @@ function verify() {
   }
   const data = JSON.parse(readFileSync(join(pharma,'book.json')));
   if (process.env.GITHUB_ACTIONS || data.coverOnly) checkJackets(data);
-  const catalogue = 'books/ai-for-pharma/zh/';
-  const url = (process.env.PAGES_BASE || '/').replace(/\/$/, '') + '/' + catalogue;
-  const parts = JSON.parse(readFileSync('src/data/ai-for-pharma.json'));
-  const text = value => typeof value === 'string' && value.trim() && value.length <= 60 && !/[<>\r\n]/.test(value);
+  const bookRoot = 'books/ai-for-pharma/';
+  const prefix = (process.env.PAGES_BASE || '/').replace(/\/$/, '') + '/' + bookRoot;
+  const catalogues = [
+    { route: 'en/', lang: 'en', file: 'ai-for-pharma.en.json', action: 'View contents', jacket: data.englishCover },
+    { route: 'zh/', lang: 'zh-Hans', file: 'ai-for-pharma.json', action: '查看目录', jacket: data },
+  ];
   const sizes = [3, 4, 12, 4, 6, 2, 4, 5];
-  check(parts.length === sizes.length && parts.every((part, i) =>
-    Object.keys(part).sort().join() === 'chapters,name,number' && part.number === '第' + '一二三四五六七八'[i] + '部'
-    && text(part.name) && part.chapters.length === sizes[i] && part.chapters.every(text)), 'Invalid contents list');
-  const page = readFileSync('dist/' + catalogue + 'index.html', 'utf8');
-  const list = page.match(/<div class="parts"[^>]*>([\s\S]*?)<\/div>/)?.[1];
-  check(list && page.includes('<html lang="zh-Hans"') && !/data-action="search"|data-section=|data-start|<article\b/.test(page),
-    'Expected a Chinese catalogue without a reader');
-  let index = 0;
-  const titles = parts.map(part => part.number + part.name +
-    part.chapters.map(title => String(++index).padStart(2, '0') + title).join('')).join('');
-  check(!/<(?!\/?(?:section|h2|span|ol|li)\b)/i.test(list)
-    && list.replace(/<[^>]+>|\s/g, '') === titles.replace(/\s/g, ''), 'Expected only part and chapter titles');
-  console.log('Verified Chinese contents:', parts.length, 'parts and', index, 'chapters');
+  for (const { route, lang, file, action, jacket } of catalogues) {
+    const en = lang === 'en';
+    const text = value => typeof value === 'string' && value.trim() && value.length <= (en ? 110 : 60)
+      && !/[<>\r\n]/.test(value) && /\p{Script=Han}/u.test(value) !== en;
+    const parts = JSON.parse(readFileSync('src/data/' + file));
+    check(Array.isArray(parts) && parts.length === sizes.length && parts.every((part, i) =>
+      Object.keys(part).sort().join() === 'chapters,name,number'
+      && part.number === (en ? 'Part ' + (i + 1) : '第' + '一二三四五六七八'[i] + '部')
+      && text(part.name) && Array.isArray(part.chapters) && part.chapters.length === sizes[i]
+      && part.chapters.every(text)), 'Invalid contents list for ' + lang);
+    const page = readFileSync('dist/' + bookRoot + route + 'index.html', 'utf8');
+    const list = page.match(/<nav class="chapters"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    const other = catalogues.find(item => item.lang !== lang);
+    check(list && page.includes('<html lang="' + lang + '"') && page.includes('<h1>' + jacket.title + '</h1>')
+      && page.includes('href="#contents"') && page.includes('>' + action + '</span>')
+      && page.includes('hreflang="' + other.lang + '" href="' + prefix + other.route + '"')
+      && !/data-action="search"|data-section=|data-start|<article\b/.test(page),
+      'Expected a bilingual catalogue without a reader for ' + lang);
+    let index = 0;
+    const titles = parts.map(part => part.number + part.name + part.chapters.length + (en ? ' chapters' : ' 章') +
+      part.chapters.map(title => String(++index).padStart(2, '0') + title).join('')).join('');
+    check(!/<(?!\/?(?:details|summary|span|small|svg|path|div)\b)/i.test(list)
+      && list.split('<details').length === parts.length + 1 && list.split('class="entry child"').length === index + 1
+      && list.replace(/<[^>]+>|\s/g, '') === titles.replace(/\s/g, ''), 'Unexpected catalogue content for ' + lang);
+    console.log('Verified contents for', lang, parts.length, 'parts and', index, 'chapters');
+  }
   for (const file of ['dist/index.html','dist/books/index.html']) {
     const html = readFileSync(file, 'utf8');
     const pair = html.match(/<section\b[^>]*id="ai-for-pharma"[^>]*>([\s\S]*?)<\/section>/)?.[1];
-    const links = [...(pair || '').matchAll(/href="([^"]+)"/g)];
-    check(links.length === 3 && links.every(link => link[1] === url) && pair.includes('查看目录')
-      && !/<button\b|\bonclick=/i.test(pair), 'Expected links only to the Chinese contents');
-    check([data.title, data.subtitle, data.shelfNote, data.englishCover.title, data.englishCover.subtitle, data.englishCover.shelfNote]
-      .every(value => pair.includes(value)), 'Missing cover text or shelf note');
-    check(!html.replaceAll(url, '').includes('/books/ai-for-pharma/'), 'Unexpected draft link');
+    check(pair && !/<button\b|\bonclick=/i.test(pair), 'Missing static book listings');
+    const cards = pair.split('<div class="edition" lang="').slice(1);
+    check(cards.length === catalogues.length, 'Missing edition');
+    for (const { route, lang, jacket, action } of catalogues) {
+      const card = cards.find(item => item.startsWith(lang + '"'));
+      const links = [...(card || '').matchAll(/href="([^"]+)"/g)];
+      check(links.length === 3 && links.every(link => link[1] === prefix + route)
+        && [action, jacket.title, jacket.subtitle, jacket.shelfNote].every(value => card.includes(value)),
+        'Expected the cover, title and action to point to the contents for ' + lang);
+    }
+    check(!html.replaceAll(prefix + 'en/', '').replaceAll(prefix + 'zh/', '').includes('/' + bookRoot),
+      'Unexpected draft link');
     check(!html.includes('A FIELD GUIDE TO PHARMA'), 'Unexpected jacket heading');
   }
   function scan(dir) {
     for (const entry of readdirSync(join('dist', dir), { withFileTypes: true })) {
       const file = dir + entry.name;
-      if (file.startsWith('books/ai-for-pharma/')) {
-        check(entry.isDirectory() ? file + '/' === catalogue : file === catalogue + 'index.html',
+      if (file.startsWith(bookRoot)) {
+        check(catalogues.some(({ route }) => entry.isDirectory()
+          ? file + '/' === bookRoot + route : file === bookRoot + route + 'index.html'),
           'Unexpected draft book route');
       }
       const attribution = file === 'icons/README.md' && entry.isFile()

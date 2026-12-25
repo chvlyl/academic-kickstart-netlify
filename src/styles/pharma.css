@@ -1,12 +1,3 @@
-/* Keep each subtitle next to its title when only the English title wraps. */
-.pharma-pair .edition {
-  grid-row: auto;
-  grid-template-rows: repeat(3, auto);
-  align-content: center;
-}
-.pharma-pair .edition:lang(zh) {
-  grid-template-rows: repeat(4, auto);
-}
 .volume[data-book="ai-for-pharma"] .jacket {
   background: #002824;
 }

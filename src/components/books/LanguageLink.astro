@@ -1,9 +1,11 @@
 ---
 import { otherEdition, type Edition } from '../../lib/books';
 
-interface Props { book: Edition; slug?: string }
-const { book, slug } = Astro.props;
-const other = otherEdition(book);
+type Props = { book: Edition; slug?: string }
+  | { other: Pick<Edition, 'url' | 'language' | 'lang'> | undefined };
+const props = Astro.props;
+const other = 'other' in props ? props.other : otherEdition(props.book);
+const slug = 'slug' in props ? props.slug : undefined;
 ---
 {other && (
   <a class="language-link" lang={other.lang} hreflang={other.lang} href={other.url + (slug ? slug + '/' : '')}>

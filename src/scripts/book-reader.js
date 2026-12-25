@@ -42,12 +42,15 @@ if (start) {
   };
   window.addEventListener('pageshow', updateStart);
   window.addEventListener('storage', updateStart);
+}
+const expand = button('expand');
+if (expand) {
   const details = all('.chapters details');
   const sync = () => {
-    find('span', button('expand')).textContent = details.every((d) => d.open) ? (en ? 'Collapse all' : '全部收起') : (en ? 'Expand all' : '全部展开');
+    find('span', expand).textContent = details.every((d) => d.open) ? (en ? 'Collapse all' : '全部收起') : (en ? 'Expand all' : '全部展开');
   };
   details.forEach((d) => d.addEventListener('toggle', sync));
-  button('expand').onclick = () => {
+  expand.onclick = () => {
     const open = !details.every((d) => d.open);
     details.forEach((d) => {
       d.open = open;

@@ -9,10 +9,13 @@ interface Props {
   description: string;
   book?: Edition;
   catalogue?: Pick<Edition, 'artwork' | 'author' | 'lang'>;
+  alternatives?: Pick<Edition, 'url' | 'lang'>[];
   reader?: boolean;
 }
 const { title, description, book, catalogue, reader } = Astro.props;
 const display = book ?? catalogue;
+const links = book ? editions : Astro.props.alternatives ?? [];
+const sectionPath = book ? Astro.url.pathname.slice(book.url.length) : '';
 const en = !display || display.lang === 'en';
 const searchLabel = en ? 'Search this book' : '搜索全书';
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -28,8 +31,8 @@ const pageTitle = title + ' | ' + (display?.author ?? owner);
     <meta name="author" content={display?.author ?? owner} />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {book && editions.length > 1 && editions.map(edition => (
-      <link rel="alternate" hreflang={edition.lang} href={new URL(edition.url + Astro.url.pathname.slice(book.url.length), Astro.site)} />
+    {links.length > 1 && links.map(edition => (
+      <link rel="alternate" hreflang={edition.lang} href={new URL(edition.url + sectionPath, Astro.site)} />
     ))}
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />

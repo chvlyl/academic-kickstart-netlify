@@ -1,0 +1,90 @@
+[
+  {
+    "number": "Part 1",
+    "name": "Inside the Pharmaceutical Industry",
+    "chapters": [
+      "Why Does Developing a New Drug Take So Long and Cost So Much?",
+      "How Drug Companies Decide Which Medicines to Develop",
+      "How Drug Companies, CROs, and AI Firms Do Business"
+    ]
+  },
+  {
+    "number": "Part 2",
+    "name": "Finding New Ways to Treat Disease",
+    "chapters": [
+      "The Search for Drug Targets in the Human Genome",
+      "How AI Spots Changes in Cells During Phenotypic Screening",
+      "How Knowledge Graphs Reveal Unexpected Uses for Existing Drugs",
+      "One Target, Many Kinds of Drugs"
+    ]
+  },
+  {
+    "number": "Part 3",
+    "name": "From Discovery to Drug Candidate",
+    "chapters": [
+      "How Virtual Screening Finds Hits Among Millions of Molecules",
+      "Seeing Protein Structures with Cryo-EM and AlphaFold",
+      "How AI Drug Design Engines Evolved from AlphaFold to IsoDDE",
+      "Can Generative AI Design a Drug Candidate That Chemists Can Make?",
+      "KRAS and the Quest to Drug an “Undruggable” Target",
+      "Antibodies, from the Immune System to De Novo Design with AI",
+      "How Antibody–Drug Conjugates (ADCs) Guide Chemotherapy to Tumors",
+      "How T-Cell Engagers (TCEs) Rally the Immune System Against Cancer",
+      "CAR-T Therapy Turns a Patient’s Own Cells into Medicine",
+      "Nucleic Acid Drugs, Gene Therapy, and Gene Editing",
+      "Designing a Cancer Vaccine for One Patient at a Time",
+      "Cyclic Peptides, Protein Degraders, and Radiopharmaceuticals"
+    ]
+  },
+  {
+    "number": "Part 4",
+    "name": "Before Human Trials",
+    "chapters": [
+      "How Much Animal Testing Can AI Replace in Toxicity Studies?",
+      "Simulating the Human Body with Pharmacokinetics and Quantitative Systems Pharmacology (QSP)",
+      "How a Pill Gets Made, from the Lab to the Production Line",
+      "How Does a Drug Discovered with AI Reach Human Trials?"
+    ]
+  },
+  {
+    "number": "Part 5",
+    "name": "Clinical Trials",
+    "chapters": [
+      "Phase I and the First Dose in Humans",
+      "Phase II and the Search for Patients Who Benefit",
+      "Phase III, Randomized Controlled Trials, and Virtual Patients",
+      "How AI Matches Patients to Clinical Trials",
+      "New Ways to Measure Treatment Effects, from Pathology Slides to Wearables",
+      "Behind the Scenes with AI Agents in Clinical Trial Operations"
+    ]
+  },
+  {
+    "number": "Part 6",
+    "name": "Regulatory Submission and Review",
+    "chapters": [
+      "How Large Language Models Help Turn Study Data into Regulatory Submissions",
+      "What Does the FDA Need to Approve a New Drug?"
+    ]
+  },
+  {
+    "number": "Part 7",
+    "name": "After a Drug Reaches the Market",
+    "chapters": [
+      "Can Supply Chain Data Help Predict the Next Drug Shortage?",
+      "Who Pays for New Medicines? Drug Prices, Patents, and Generics",
+      "Pharmacovigilance and the Search for Safety Signals in Adverse Event Reports",
+      "Real-World Evidence from Millions of Medical Records"
+    ]
+  },
+  {
+    "number": "Part 8",
+    "name": "The Future of AI in Drug Development",
+    "chapters": [
+      "Bringing AI into Drug Companies, from Research Papers to Daily Practice",
+      "Virtual Cells and the Quest to Recreate Life in a Computer",
+      "Can an AI Scientist Make a Discovery?",
+      "When AI Runs Experiments in an Autonomous Lab",
+      "How Much Faster Can AI Make Drug Development?"
+    ]
+  }
+]

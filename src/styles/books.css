@@ -366,7 +366,7 @@ summary::-webkit-details-marker {
 .chapters details[open] summary svg {
   transform: rotate(180deg);
 }
-.chapters :is(summary, .entry):hover,
+.chapters :is(summary, a.entry):hover,
 .chapters summary:hover span,
 .chapters summary:hover svg {
   color: var(--accent);
@@ -394,12 +394,14 @@ summary::-webkit-details-marker {
   font-size: 16px;
   gap: 16px;
 }
-.chapters .child:hover {
+.chapters a.child:hover {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 5px;
 }
 .number {
+  flex: none;
+  white-space: nowrap;
   font: 15px var(--roman);
   font-variant-numeric: tabular-nums;
 }

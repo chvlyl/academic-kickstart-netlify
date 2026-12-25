@@ -2,35 +2,49 @@
 import type { Volume } from '../../lib/books';
 import Icon from './Icon.astro';
 
-interface Props { volume: Volume; current?: string }
+interface Catalogue {
+  book: Pick<Volume['book'], 'language'>;
+  opening?: never;
+  closing?: never;
+  chapters: { number: string; name: string; pages: { number: string; short: string }[] }[];
+}
+interface Props { volume: Volume | Catalogue; current?: string }
 const { volume, current } = Astro.props;
 const { opening, closing, chapters } = volume;
 const en = volume.book.language === 'en';
+const unit = (n: number) => opening
+  ? (en ? (n === 1 ? 'section' : 'sections') : '节')
+  : (en ? (n === 1 ? 'chapter' : 'chapters') : '章');
 ---
 <nav class="chapters" aria-label={en ? 'Table of contents' : '章节目录'}>
-  <a class="entry endpiece" href={opening.url} data-section={opening.slug} aria-current={current === opening.slug ? 'page' : undefined}>
+  {opening && <a class="entry endpiece" href={opening.url} data-section={opening.slug} aria-current={current === opening.slug ? 'page' : undefined}>
     <span>{opening.short}</span>{!current && <Icon name="right" />}
-  </a>
+  </a>}
   {chapters.map((group, i) => (
-    <details open={current ? group.pages.some(page => page.slug === current) : i === 0}>
+    <details open={current ? group.pages.some(page => 'slug' in page && page.slug === current) : i === 0}>
       <summary>
         <span class="chapter-no">{group.number}</span>
         <span>{group.name}</span>
-        {!current && <small>{group.pages.length} {en ? (group.pages.length === 1 ? 'section' : 'sections') : '节'}</small>}
+        {!current && <small>{group.pages.length} {unit(group.pages.length)}</small>}
         <Icon name="down" />
       </summary>
       <div>
-        {group.pages.map((page, j) => (
+        {group.pages.map((page, j) => 'url' in page ? (
           <a class="entry child" href={page.url} data-section={page.slug} aria-current={current === page.slug ? 'page' : undefined}>
             <span class="number">{String(j + 1).padStart(2, '0')}</span>
             <span>{page.short}</span>
             {!current && <Icon name="right" />}
           </a>
+        ) : (
+          <div class="entry child">
+            <span class="number">{page.number}</span>
+            <span>{page.short}</span>
+          </div>
         ))}
       </div>
     </details>
   ))}
-  <a class="entry endpiece" href={closing.url} data-section={closing.slug} aria-current={current === closing.slug ? 'page' : undefined}>
+  {closing && <a class="entry endpiece" href={closing.url} data-section={closing.slug} aria-current={current === closing.slug ? 'page' : undefined}>
     <span>{closing.short}</span>{!current && <Icon name="right" />}
-  </a>
+  </a>}
 </nav>
