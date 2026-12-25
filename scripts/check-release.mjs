@@ -127,6 +127,12 @@ function verify() {
       && text(part.name) && Array.isArray(part.chapters) && part.chapters.length === sizes[i]
       && part.chapters.every(text)), 'Invalid contents list for ' + lang);
     const page = readFileSync('dist/' + bookRoot + route + 'index.html', 'utf8');
+    const title = jacket.title + ' ' + jacket.subtitle + ' | ' + data.author;
+    check(page.includes('<title>' + title + '</title>')
+      && page.includes('property="og:title" content="' + title + '"')
+      && page.includes('name="description" content="' + jacket.shelfNote + '"')
+      && page.includes('property="og:description" content="' + jacket.shelfNote + '"'),
+      'Expected the book title, subtitle, author and shelf description for ' + lang);
     const list = page.match(/<nav class="chapters"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
     const other = catalogues.find(item => item.lang !== lang);
     check(list && page.includes('<html lang="' + lang + '"') && page.includes('<h1>' + jacket.title + '</h1>')

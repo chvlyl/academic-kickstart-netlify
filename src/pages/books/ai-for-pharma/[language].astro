@@ -19,7 +19,7 @@ let count = 0;
 const chapters = parts.map(({ number, name, chapters }) => ({
   number, name, pages: chapters.map(short => ({ number: String(++count).padStart(2, '0'), short })),
 }));
-const title = book.language === 'en' ? book.title + ' | Contents' : '《' + book.title + '》目录';
+const title = book.title + ' ' + book.subtitle;
 ---
 <Layout catalogue={book} alternatives={covers} title={title} description={book.shelfNote}>
   <Overview book={{ ...book, description: book.shelfNote }}>
