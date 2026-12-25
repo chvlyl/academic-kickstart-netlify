@@ -4,6 +4,9 @@
   grid-template-rows: repeat(3, auto);
   align-content: center;
 }
+.pharma-pair .edition:lang(zh) {
+  grid-template-rows: repeat(4, auto);
+}
 .volume[data-book="ai-for-pharma"] .jacket {
   background: #002824;
 }

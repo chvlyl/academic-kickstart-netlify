@@ -109,19 +109,42 @@ function verify() {
   }
   const data = JSON.parse(readFileSync(join(pharma,'book.json')));
   if (process.env.GITHUB_ACTIONS || data.coverOnly) checkJackets(data);
+  const catalogue = 'books/ai-for-pharma/zh/';
+  const url = (process.env.PAGES_BASE || '/').replace(/\/$/, '') + '/' + catalogue;
+  const parts = JSON.parse(readFileSync('src/data/ai-for-pharma.json'));
+  const text = value => typeof value === 'string' && value.trim() && value.length <= 60 && !/[<>\r\n]/.test(value);
+  const sizes = [3, 4, 12, 4, 6, 2, 4, 5];
+  check(parts.length === sizes.length && parts.every((part, i) =>
+    Object.keys(part).sort().join() === 'chapters,name,number' && part.number === '第' + '一二三四五六七八'[i] + '部'
+    && text(part.name) && part.chapters.length === sizes[i] && part.chapters.every(text)), 'Invalid contents list');
+  const page = readFileSync('dist/' + catalogue + 'index.html', 'utf8');
+  const list = page.match(/<div class="parts"[^>]*>([\s\S]*?)<\/div>/)?.[1];
+  check(list && page.includes('<html lang="zh-Hans"') && !/data-action="search"|data-section=|data-start|<article\b/.test(page),
+    'Expected a Chinese catalogue without a reader');
+  let index = 0;
+  const titles = parts.map(part => part.number + part.name +
+    part.chapters.map(title => String(++index).padStart(2, '0') + title).join('')).join('');
+  check(!/<(?!\/?(?:section|h2|span|ol|li)\b)/i.test(list)
+    && list.replace(/<[^>]+>|\s/g, '') === titles.replace(/\s/g, ''), 'Expected only part and chapter titles');
+  console.log('Verified Chinese contents:', parts.length, 'parts and', index, 'chapters');
   for (const file of ['dist/index.html','dist/books/index.html']) {
     const html = readFileSync(file, 'utf8');
     const pair = html.match(/<section\b[^>]*id="ai-for-pharma"[^>]*>([\s\S]*?)<\/section>/)?.[1];
-    check(pair && !/<(?:a|button)\b|\b(?:href|onclick|tabindex)=/i.test(pair), 'Expected static covers only');
+    const links = [...(pair || '').matchAll(/href="([^"]+)"/g)];
+    check(links.length === 3 && links.every(link => link[1] === url) && pair.includes('查看目录')
+      && !/<button\b|\bonclick=/i.test(pair), 'Expected links only to the Chinese contents');
     check([data.title, data.subtitle, data.shelfNote, data.englishCover.title, data.englishCover.subtitle, data.englishCover.shelfNote]
       .every(value => pair.includes(value)), 'Missing cover text or shelf note');
-    check(!html.includes('/books/ai-for-pharma/'), 'Unexpected draft link');
+    check(!html.replaceAll(url, '').includes('/books/ai-for-pharma/'), 'Unexpected draft link');
     check(!html.includes('A FIELD GUIDE TO PHARMA'), 'Unexpected jacket heading');
   }
   function scan(dir) {
     for (const entry of readdirSync(join('dist', dir), { withFileTypes: true })) {
       const file = dir + entry.name;
-      check(!file.startsWith('books/ai-for-pharma/'), 'Unexpected draft book route');
+      if (file.startsWith('books/ai-for-pharma/')) {
+        check(entry.isDirectory() ? file + '/' === catalogue : file === catalogue + 'index.html',
+          'Unexpected draft book route');
+      }
       const attribution = file === 'icons/README.md' && entry.isFile()
         && readFileSync('dist/' + file).equals(readFileSync('public/' + file));
       check(attribution || (!entry.isSymbolicLink() && !/(^|\/)(?:\.git[^/]*|\.env[^/]*|drafts|manuscript|translation|sections|book\.json|state\.json|glossary)(\/|$)|\.mdx?$|\.map$/i.test(file)),

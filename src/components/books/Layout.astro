@@ -8,22 +8,24 @@ interface Props {
   title: string;
   description: string;
   book?: Edition;
+  catalogue?: Pick<Edition, 'artwork' | 'author' | 'lang'>;
   reader?: boolean;
 }
-const { title, description, book, reader } = Astro.props;
-const en = !book || book.language === 'en';
+const { title, description, book, catalogue, reader } = Astro.props;
+const display = book ?? catalogue;
+const en = !display || display.lang === 'en';
 const searchLabel = en ? 'Search this book' : '搜索全书';
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const image = book ? new URL(await coverImage(book), Astro.site) : null;
-const pageTitle = title + ' | ' + (book?.author ?? owner);
+const image = display ? new URL(await coverImage(display), Astro.site) : null;
+const pageTitle = title + ' | ' + (display?.author ?? owner);
 ---
 <!doctype html>
-<html lang={book?.lang ?? 'en'} id="top">
+<html lang={display?.lang ?? 'en'} id="top">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
-    <meta name="author" content={book?.author ?? owner} />
+    <meta name="author" content={display?.author ?? owner} />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {book && editions.length > 1 && editions.map(edition => (
@@ -32,7 +34,7 @@ const pageTitle = title + ' | ' + (book?.author ?? owner);
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:type" content={reader ? 'article' : book ? 'book' : 'website'} />
+    <meta property="og:type" content={reader ? 'article' : display ? 'book' : 'website'} />
     {image && <meta property="og:image" content={image} />}
     <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
     <script is:inline>

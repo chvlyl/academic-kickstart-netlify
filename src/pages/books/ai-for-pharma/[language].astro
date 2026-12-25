@@ -1,0 +1,117 @@
+---
+import Cover from '../../../components/books/Cover.astro';
+import Layout from '../../../components/books/Layout.astro';
+import Icon from '../../../components/books/Icon.astro';
+import parts from '../../../data/ai-for-pharma.json';
+import { shelf } from '../../../lib/books';
+import { covers } from '../../../lib/pharma';
+import '../../../styles/pharma.css';
+
+export function getStaticPaths() {
+  const book = covers.find(cover => cover.lang === 'zh-Hans');
+  return book ? [{ params: { language: 'zh' }, props: { book } }] : [];
+}
+interface Props { book: (typeof covers)[number] }
+const { book } = Astro.props;
+let count = 0;
+const sections = parts.map(part => ({
+  ...part, chapters: part.chapters.map(title => ({ number: String(++count).padStart(2, '0'), title })),
+}));
+const title = '《' + book.title + '》目录';
+---
+<Layout catalogue={book} title={title} description={book.subtitle + '。全书目录，共八部 ' + count + ' 章。'}>
+  <main class="container contents" id="main">
+    <div class="binding">
+      <Cover book={book} />
+      <a href={shelf + '#ai-for-pharma'}><Icon name="back" />返回书架</a>
+    </div>
+    <header>
+      <h1>{title}</h1>
+      <p>全书共八部，{count} 章</p>
+    </header>
+    <div class="parts">
+      {sections.map((part, i) => (
+        <section id={'part-' + (i + 1)}>
+          <h2><span>{part.number}</span>{part.name}</h2>
+          <ol start={Number(part.chapters[0].number)} role="list">
+            {part.chapters.map(chapter => (
+              <li><span>{chapter.number}</span>{chapter.title}</li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .contents {
+    display: grid;
+    grid-template-columns: 34% minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    max-width: 936px;
+    padding-block: 56px 76px;
+  }
+  .binding {
+    grid-row: 1 / 3;
+    position: sticky;
+    top: 64px;
+    align-self: start;
+    display: grid;
+    justify-items: center;
+    padding: 22px 20% 0 0;
+  }
+  .binding :global(.volume) { width: clamp(144px, 19vw, 206px); }
+  .binding a {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    padding: 12px;
+    margin-top: 42px;
+    font-size: 14px;
+    color: var(--accent);
+  }
+  .binding a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .binding :global(.icon) { width: 17px; }
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 20px;
+  }
+  h1 { font: 700 clamp(30px, 3.7vw, 40px)/1.35 var(--song); margin-left: -.48em; }
+  header p { color: var(--muted); font-size: 15px; }
+  section { padding-block: 28px 23px; }
+  section + section { border-top: 1px solid var(--line); }
+  h2, li { display: grid; grid-template-columns: 5rem 1fr; align-items: baseline; }
+  h2 { font: 700 24px/1.45 var(--song); letter-spacing: .035em; }
+  h2 span { font: 600 15px/1.5 system-ui, sans-serif; color: var(--accent); }
+  ol { padding: 0; margin: 12px 0 0; list-style: none; }
+  li { padding-block: 6px; font-size: 17px; line-height: 1.65; text-wrap: pretty; }
+  li span { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
+  @media (max-width: 820px) {
+    .contents { grid-template-columns: auto 1fr; padding-block: 26px 40px; }
+    .binding { grid-row: 1; position: static; padding: 4px 30px 0 8px; }
+    .binding :global(.volume) { width: clamp(70px, 20vw, 98px); }
+    .binding a { display: none; }
+    header { display: block; align-self: center; border: none; padding: 0; }
+    h1 { font-size: clamp(23px, 6.5vw, 32px); }
+    header p { margin-top: 6px; font-size: 14px; }
+    .parts { grid-column: 1 / -1; border-top: 2px solid var(--accent); margin-top: 38px; }
+    h2 { font-size: 21px; }
+    li { font-size: 16px; }
+    h2 { grid-template-columns: 4rem 1fr; }
+    li { grid-template-columns: 2rem 1fr; text-wrap: balance; }
+    h2 span, li span { font-size: 14px; }
+    section { padding-block: 22px 15px; }
+    ol { margin-top: 8px; }
+  }
+  @media print {
+    .binding, :global(.mast), :global(.footer) { display: none; }
+    .contents { display: block; width: 100%; padding: 0; }
+    section { break-inside: avoid; }
+    li { padding-block: 2px; }
+  }
+</style>
