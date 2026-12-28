@@ -1,0 +1,81 @@
+---
+import { render } from 'astro:content';
+import Contents from '../../../../components/books/Contents.astro';
+import Icon from '../../../../components/books/Icon.astro';
+import Layout from '../../../../components/books/Layout.astro';
+import Tools from '../../../../components/books/Tools.astro';
+import { pharmaContents, pharmaPreface, pharmaPublished } from '../../../../lib/pharma';
+import '../../../../styles/pharma.css';
+
+export async function getStaticPaths() {
+  const published = await pharmaPublished();
+  return published.map((chapter, index) => ({
+    params: { chapter: chapter.slug },
+    props: { chapter, prev: published[index - 1], next: published[index + 1] },
+  }));
+}
+type Chapter = Awaited<ReturnType<typeof pharmaPublished>>[number];
+interface Props { chapter: Chapter; prev?: Chapter; next?: Chapter }
+const { chapter, next } = Astro.props;
+const { book, entry, title, slug, excerpt, number, part } = chapter;
+const { Content } = await render(entry);
+const preface = await pharmaPreface();
+const prev = Astro.props.prev ?? preface;
+const opening = preface && { slug: preface.slug, short: preface.short, url: preface.url };
+const volume = { book, opening, chapters: await pharmaContents('zh') };
+const label = part.number + '　/　第' + number + '章';
+---
+<Layout reader catalogue={book} title={title + ' | ' + book.title} description={excerpt.slice(0, 120)}>
+  <header class="reader-bar">
+    <div class="reader-tools">
+      <a class="book-back" href={book.url}><Icon name="back" />{book.title}</a>
+      <button type="button" data-action="menu" aria-controls="side" aria-expanded="false"><Icon name="menu" /><span>目录</span></button>
+      <span class="location">{label}</span>
+      <Tools reader isShelf en={false} />
+      <div class="popover" hidden>
+        <button type="button" class="action" data-action="decrease" aria-label="减小字号"><Icon name="smaller" /></button>
+        <output></output>
+        <button type="button" class="action" data-action="increase" aria-label="增大字号"><Icon name="larger" /></button>
+      </div>
+    </div>
+    <div class="progress"></div>
+  </header>
+  <div class="reading" data-slug={slug}>
+    <div class="scrim" hidden></div>
+    <aside id="side" aria-label="阅读目录">
+      <div class="side-head">
+        <a href={book.url}><Icon name="book" />全书目录</a>
+        <button type="button" class="action" data-action="close" aria-label="关闭目录"><Icon name="close" /></button>
+      </div>
+      <Contents volume={volume} current={slug} />
+    </aside>
+    <main id="main" class="leaf pharma-leaf">
+      <article>
+        <div class="section-info">
+          <p class="kicker">{label}</p>
+        </div>
+        <h1>{title}</h1>
+        <div class="prose">
+          <Content />
+        </div>
+      </article>
+      <nav class="flip" aria-label="章节翻页">
+        <a rel="prev" href={prev?.url ?? book.url}>
+          <Icon name="back" />
+          <span><small>{prev ? (prev === preface ? '前言' : '上一章') : '返回书页'}</small>{prev?.title ?? book.title}</span>
+        </a>
+        {next ? (
+          <a rel="next" href={next.url}>
+            <span><small>下一章</small>{next.title}</span>
+            <Icon name="arrow" />
+          </a>
+        ) : (
+          <a rel="next" href={book.url + '#contents'}>
+            <span><small>查看目录</small>全书目录</span>
+            <Icon name="arrow" />
+          </a>
+        )}
+      </nav>
+    </main>
+  </div>
+</Layout>

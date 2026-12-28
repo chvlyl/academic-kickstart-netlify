@@ -4,14 +4,15 @@ import Contents from '../../../../components/books/Contents.astro';
 import Icon from '../../../../components/books/Icon.astro';
 import Layout from '../../../../components/books/Layout.astro';
 import Tools from '../../../../components/books/Tools.astro';
-import { pharmaChapters, pharmaPreface } from '../../../../lib/pharma';
+import { pharmaContents, pharmaPreface, pharmaPublished } from '../../../../lib/pharma';
 import '../../../../styles/pharma.css';
 
 const preface = await pharmaPreface();
 if (!preface) throw new Error('Missing Chinese preface for AI for Pharma.');
 const { book, entry, title, short, slug, excerpt, url } = preface;
 const { Content } = await render(entry);
-const chapters = pharmaChapters('zh');
+const chapters = await pharmaContents('zh');
+const [first] = await pharmaPublished();
 const volume = { book, opening: { slug, short, url }, chapters };
 ---
 <Layout reader catalogue={book} title={title + ' | ' + book.title} description={excerpt.slice(0, 120)}>
@@ -38,7 +39,7 @@ const volume = { book, opening: { slug, short, url }, chapters };
       </div>
       <Contents volume={volume} current={slug} />
     </aside>
-    <main id="main" class="leaf">
+    <main id="main" class="leaf pharma-leaf">
       <article>
         <div class="section-info">
           <p class="kicker">前言</p>
@@ -53,10 +54,17 @@ const volume = { book, opening: { slug, short, url }, chapters };
           <Icon name="back" />
           <span><small>返回书页</small>{book.title}</span>
         </a>
-        <a rel="next" href={book.url + '#contents'}>
-          <span><small>查看目录</small>全书目录</span>
-          <Icon name="arrow" />
-        </a>
+        {first ? (
+          <a rel="next" href={first.url}>
+            <span><small>下一章</small>{first.title}</span>
+            <Icon name="arrow" />
+          </a>
+        ) : (
+          <a rel="next" href={book.url + '#contents'}>
+            <span><small>查看目录</small>全书目录</span>
+            <Icon name="arrow" />
+          </a>
+        )}
       </nav>
     </main>
   </div>

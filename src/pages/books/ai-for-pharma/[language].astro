@@ -3,7 +3,7 @@ import Contents from '../../../components/books/Contents.astro';
 import LanguageLink from '../../../components/books/LanguageLink.astro';
 import Layout from '../../../components/books/Layout.astro';
 import Overview from '../../../components/books/Overview.astro';
-import { covers, pharmaChapters, pharmaPreface } from '../../../lib/pharma';
+import { covers, pharmaContents, pharmaPreface } from '../../../lib/pharma';
 import '../../../styles/pharma.css';
 
 export function getStaticPaths() {
@@ -12,7 +12,7 @@ export function getStaticPaths() {
 interface Props { book: (typeof covers)[number] }
 const { book } = Astro.props;
 const other = covers.find(cover => cover.language !== book.language);
-const chapters = pharmaChapters(book.language);
+const chapters = await pharmaContents(book.language);
 const preface = book.language === 'zh' ? await pharmaPreface() : undefined;
 const opening = preface ? { slug: preface.slug, short: preface.short, url: preface.url } : undefined;
 const title = book.title + ' ' + book.subtitle;

@@ -7,6 +7,9 @@ const pharma = process.env.AI_FOR_PHARMA_ZH;
 const base = 'books/my-ai-journey/';
 const root = lang => lang === 'zh' ? source : join(source, '..', 'en');
 const check = (value, reason) => { if (!value) throw new Error(reason); };
+// Chinese chapters approved for public reading. Releases may predate a chapter.
+const pharmaChapterIds = ['01-how-a-drug-is-born'];
+const unsafeMarkdown = /<!--|file:\/\/|\/Users\/|github_pat_|PRIVATE_CANARY|\.gitbook\/|javascript:|<script\b|\]\(\s*(?!https:\/\/)/i;
 function sections(bytes) {
   const book = JSON.parse(bytes);
   const ids = [book.opening, ...book.chapters.flatMap(ch => ch.sections), book.closing];
@@ -55,10 +58,21 @@ function prepare(jackets = false) {
     check(png.subarray(0,8).toString('hex') === '89504e470d0a1a0a'
       && png.subarray(-8).toString('hex') === '49454e44ae426082', 'Invalid cover');
     const preface = copy('zh', 'sections/preface.md').toString('utf8');
-    check(!/<!--|file:\/\/|\/Users\/|github_pat_|PRIVATE_CANARY|\.gitbook\/|javascript:|<script\b|\]\(\s*(?!https:\/\/)/i.test(preface),
-      'Disallowed pharma preface markup');
+    check(!unsafeMarkdown.test(preface), 'Disallowed pharma preface markup');
+    let count = 0;
+    for (const id of pharmaChapterIds) {
+      if (!files.has('manuscript/zh/sections/' + id + '.md')) break;
+      const md = copy('zh', 'sections/' + id + '.md').toString('utf8');
+      const body = md.replace(/^---\n[\s\S]*?\n---\n/, '');
+      check(md.startsWith('---\ntitle: ') && /\nnumber: "\d{2}"\n/.test(md.slice(0, 300))
+        && !unsafeMarkdown.test(md)
+        && !/<(?!\/?(?:sup|svg|g|desc|title|rect|path|text|polygon|polyline)\b)[a-z]/i.test(body)
+        && !/\bon\w+\s*=|href\s*=|url\(/i.test(body.replace(/\]\(https:\/\/[^)\s]+\)/g, '')),
+        'Disallowed pharma chapter markup: ' + id);
+      count++;
+    }
     check(!files.size, 'Unexpected release files');
-    console.log('Verified artwork, bilingual cover text and Chinese preface', head);
+    console.log('Verified artwork, bilingual cover text, Chinese preface and', count, 'chapters', head);
     return;
   }
   mkdirSync(join(source, '..'), { recursive: true });
@@ -123,6 +137,8 @@ function verify() {
   const prefaceTitle = JSON.parse(prefaceMd.match(/^title:\s*(.+)$/m)?.[1] ?? '""');
   const prefaceShort = JSON.parse(prefaceMd.match(/^short:\s*(.+)$/m)?.[1] ?? '""');
   check(prefaceTitle && prefaceShort, 'Missing pharma preface title');
+  const chapterIds = pharmaChapterIds.filter(id => existsSync(join(pharma, 'sections/' + id + '.md')));
+  const chapterRoutes = chapterIds.map(id => 'zh/' + id + '/');
   for (const { route, lang, file, jacket } of catalogues) {
     const en = lang === 'en';
     const text = value => typeof value === 'string' && value.trim() && value.length <= (en ? 110 : 60)
@@ -154,7 +170,8 @@ function verify() {
       part.chapters.map(title => String(++index).padStart(2, '0') + title).join('')).join('');
     const allowedTags = en ? /<(?!\/?(?:details|summary|span|small|svg|path|div)\b)/i : /<(?!\/?(?:a|details|summary|span|small|svg|path|div)\b)/i;
     check(!allowedTags.test(list)
-      && (en || (list.match(/<a\b/g)?.length === 1 && list.includes('href="' + prefix + 'zh/preface/"')))
+      && (en || (list.match(/<a\b/g)?.length === 1 + chapterRoutes.length && list.includes('href="' + prefix + 'zh/preface/"')
+        && chapterRoutes.every(route => list.includes('href="' + prefix + route + '"'))))
       && list.split('<details').length === parts.length + 1 && list.split('class="entry child"').length === index + 1
       && list.replace(/<[^>]+>|\s/g, '') === titles.replace(/\s/g, ''), 'Unexpected catalogue content for ' + lang);
     console.log('Verified contents for', lang, parts.length, 'parts and', index, 'chapters');
@@ -165,9 +182,25 @@ function verify() {
     && prefacePage.includes('<h1>' + prefaceTitle + '</h1>')
     && prefacePage.includes('<article>')
     && prefacePage.includes('href="' + prefix + 'zh/"')
-    && !/data-action="search"|01-how-a-drug-is-born/.test(prefacePage),
+    && !/data-action="search"/.test(prefacePage)
+    && (chapterRoutes.length ? prefacePage.includes('rel="next" href="' + prefix + chapterRoutes[0] + '"')
+      : !prefacePage.includes('01-how-a-drug-is-born')),
     'Invalid Chinese preface page');
   console.log('Verified Chinese preface page for AI for Pharma');
+  for (const id of chapterIds) {
+    const md = readFileSync(join(pharma, 'sections/' + id + '.md'), 'utf8');
+    const title = JSON.parse(md.match(/^title:\s*(.+)$/m)?.[1] ?? '""');
+    const html = readFileSync('dist/' + bookRoot + 'zh/' + id + '/index.html', 'utf8');
+    const article = html.match(/<article>([\s\S]*?)<\/article>/)?.[1] ?? '';
+    check(title && html.includes('<html lang="zh-Hans"')
+      && html.includes('<title>' + title + ' | ' + data.title + ' | ' + data.author + '</title>')
+      && html.includes('<h1>' + title + '</h1>')
+      && html.includes('rel="prev" href="' + prefix + 'zh/preface/"')
+      && (article.match(/<svg\b/g)?.length ?? 0) === (md.match(/<svg\b/g)?.length ?? 0)
+      && !/data-action="search"|OUTLINE|<script\b/.test(article),
+      'Invalid Chinese chapter page: ' + id);
+    console.log('Verified Chinese chapter page', id);
+  }
   for (const file of ['dist/index.html','dist/books/index.html']) {
     const html = readFileSync(file, 'utf8');
     const pair = html.match(/<section\b[^>]*id="ai-for-pharma"[^>]*>([\s\S]*?)<\/section>/)?.[1];
@@ -190,11 +223,13 @@ function verify() {
     for (const entry of readdirSync(join('dist', dir), { withFileTypes: true })) {
       const file = dir + entry.name;
       if (file.startsWith(bookRoot)) {
-        const allowedDirs = new Set([bookRoot + 'en/', bookRoot + 'zh/', bookRoot + 'zh/preface/']);
+        const allowedDirs = new Set([bookRoot + 'en/', bookRoot + 'zh/', bookRoot + 'zh/preface/',
+          ...chapterRoutes.map(route => bookRoot + route)]);
         const allowedFiles = new Set([
           bookRoot + 'en/index.html',
           bookRoot + 'zh/index.html',
           bookRoot + 'zh/preface/index.html',
+          ...chapterRoutes.map(route => bookRoot + route + 'index.html'),
         ]);
         check(entry.isDirectory() ? allowedDirs.has(file + '/') : allowedFiles.has(file),
           'Unexpected draft book route: ' + file);

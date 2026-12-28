@@ -13,3 +13,18 @@
   line-height: 1.1;
   text-wrap: balance;
 }
+.pharma-leaf, .pharma-leaf article { min-width: 0; }
+.pharma-leaf .prose svg { display: block; width: 100%; height: auto; margin: 0 0 1.75em; }
+.pharma-leaf .prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font: 400 .83em/1.75 system-ui, sans-serif;
+  margin-bottom: 1.75em;
+}
+.pharma-leaf .prose :is(th, td) { min-width: 7em; padding: .65em; vertical-align: top; text-align: left; border-bottom: 1px solid var(--line); }
+.pharma-leaf .prose :is(th, td:first-child) { color: var(--accent); font-weight: 600; }
+.pharma-leaf .prose sup { font: 500 .62em/0 system-ui; }
+.pharma-leaf .prose sup a { text-decoration: none; padding: 0 .16em; }
+.chapters a.entry.child[href*="/ai-for-pharma/"] { color: var(--accent); font-weight: 600; }

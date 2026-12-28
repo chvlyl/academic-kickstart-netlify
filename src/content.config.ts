@@ -32,7 +32,8 @@ const sections = defineCollection({
 const pharmaMarkdown = pharmaURL
   ? glob({
       base: pharmaURL,
-      pattern: 'sections/preface.md',
+      // Exact public files only: the preface and approved chapters.
+      pattern: ['sections/preface.md', 'sections/01-how-a-drug-is-born.md'],
       generateId: ({ entry }) => 'ai-for-pharma/zh/' + entry.replace(/\.md$/, ''),
     })
   : undefined;
@@ -53,6 +54,7 @@ const pharmaSections = defineCollection({
   schema: z.object({
     title: z.string().min(1),
     short: z.string().optional(),
+    number: z.string().regex(/^\d{2}$/).optional(),
   }),
 });
 
