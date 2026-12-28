@@ -49,13 +49,16 @@ function prepare(jackets = false) {
     return bytes;
   }
   if (jackets) {
-    mkdirSync(pharma, { recursive: true });
+    mkdirSync(join(pharma, 'sections'), { recursive: true });
     checkJackets(JSON.parse(copy('zh', 'book.json')));
     const png = copy('zh', 'cover.png');
     check(png.subarray(0,8).toString('hex') === '89504e470d0a1a0a'
       && png.subarray(-8).toString('hex') === '49454e44ae426082', 'Invalid cover');
+    const preface = copy('zh', 'sections/preface.md').toString('utf8');
+    check(!/<!--|file:\/\/|\/Users\/|github_pat_|PRIVATE_CANARY|\.gitbook\/|javascript:|<script\b|\]\(\s*(?!https:\/\/)/i.test(preface),
+      'Disallowed pharma preface markup');
     check(!files.size, 'Unexpected release files');
-    console.log('Verified artwork and bilingual cover text', head);
+    console.log('Verified artwork, bilingual cover text and Chinese preface', head);
     return;
   }
   mkdirSync(join(source, '..'), { recursive: true });
@@ -116,6 +119,10 @@ function verify() {
     { route: 'zh/', lang: 'zh-Hans', file: 'ai-for-pharma.json', action: '阅读中文版', jacket: data },
   ];
   const sizes = [3, 4, 12, 4, 6, 2, 4, 5];
+  const prefaceMd = readFileSync(join(pharma, 'sections/preface.md'), 'utf8');
+  const prefaceTitle = JSON.parse(prefaceMd.match(/^title:\s*(.+)$/m)?.[1] ?? '""');
+  const prefaceShort = JSON.parse(prefaceMd.match(/^short:\s*(.+)$/m)?.[1] ?? '""');
+  check(prefaceTitle && prefaceShort, 'Missing pharma preface title');
   for (const { route, lang, file, jacket } of catalogues) {
     const en = lang === 'en';
     const text = value => typeof value === 'string' && value.trim() && value.length <= (en ? 110 : 60)
@@ -135,19 +142,32 @@ function verify() {
       'Expected the book title, subtitle, author and shelf description for ' + lang);
     const list = page.match(/<nav class="chapters"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
     const other = catalogues.find(item => item.lang !== lang);
+    const startHref = en ? '#contents' : prefix + 'zh/preface/';
     check(list && page.includes('<html lang="' + lang + '"') && page.includes('<h1>' + jacket.title + '</h1>')
-      && page.includes('href="#contents"') && page.includes('<span>' + (en ? 'Start reading' : '开始阅读') + '</span>')
+      && page.includes('href="' + startHref + '"') && page.includes('<span>' + (en ? 'Start reading' : '开始阅读') + '</span>')
       && page.includes('hreflang="' + other.lang + '" href="' + prefix + other.route + '"')
-      && !/data-action="search"|data-section=|data-start|<article\b/.test(page),
-      'Expected a bilingual catalogue without a reader for ' + lang);
+      && !/data-action="search"|<article\b/.test(page)
+      && (en ? !/data-section=|data-start/.test(page) : page.includes('data-section="preface"') && page.includes('data-start')),
+      'Expected a bilingual catalogue with Chinese preface only for ' + lang);
     let index = 0;
-    const titles = parts.map(part => part.number + part.name + part.chapters.length + (en ? ' chapters' : ' 章') +
+    const titles = (en ? '' : prefaceShort) + parts.map(part => part.number + part.name + part.chapters.length + (en ? ' chapters' : ' 章') +
       part.chapters.map(title => String(++index).padStart(2, '0') + title).join('')).join('');
-    check(!/<(?!\/?(?:details|summary|span|small|svg|path|div)\b)/i.test(list)
+    const allowedTags = en ? /<(?!\/?(?:details|summary|span|small|svg|path|div)\b)/i : /<(?!\/?(?:a|details|summary|span|small|svg|path|div)\b)/i;
+    check(!allowedTags.test(list)
+      && (en || (list.match(/<a\b/g)?.length === 1 && list.includes('href="' + prefix + 'zh/preface/"')))
       && list.split('<details').length === parts.length + 1 && list.split('class="entry child"').length === index + 1
       && list.replace(/<[^>]+>|\s/g, '') === titles.replace(/\s/g, ''), 'Unexpected catalogue content for ' + lang);
     console.log('Verified contents for', lang, parts.length, 'parts and', index, 'chapters');
   }
+  const prefacePage = readFileSync('dist/' + bookRoot + 'zh/preface/index.html', 'utf8');
+  check(prefacePage.includes('<html lang="zh-Hans"')
+    && prefacePage.includes('<title>' + prefaceTitle + ' | ' + data.title + ' | ' + data.author + '</title>')
+    && prefacePage.includes('<h1>' + prefaceTitle + '</h1>')
+    && prefacePage.includes('<article>')
+    && prefacePage.includes('href="' + prefix + 'zh/"')
+    && !/data-action="search"|01-how-a-drug-is-born/.test(prefacePage),
+    'Invalid Chinese preface page');
+  console.log('Verified Chinese preface page for AI for Pharma');
   for (const file of ['dist/index.html','dist/books/index.html']) {
     const html = readFileSync(file, 'utf8');
     const pair = html.match(/<section\b[^>]*id="ai-for-pharma"[^>]*>([\s\S]*?)<\/section>/)?.[1];
@@ -170,9 +190,14 @@ function verify() {
     for (const entry of readdirSync(join('dist', dir), { withFileTypes: true })) {
       const file = dir + entry.name;
       if (file.startsWith(bookRoot)) {
-        check(catalogues.some(({ route }) => entry.isDirectory()
-          ? file + '/' === bookRoot + route : file === bookRoot + route + 'index.html'),
-          'Unexpected draft book route');
+        const allowedDirs = new Set([bookRoot + 'en/', bookRoot + 'zh/', bookRoot + 'zh/preface/']);
+        const allowedFiles = new Set([
+          bookRoot + 'en/index.html',
+          bookRoot + 'zh/index.html',
+          bookRoot + 'zh/preface/index.html',
+        ]);
+        check(entry.isDirectory() ? allowedDirs.has(file + '/') : allowedFiles.has(file),
+          'Unexpected draft book route: ' + file);
       }
       const attribution = file === 'icons/README.md' && entry.isFile()
         && readFileSync('dist/' + file).equals(readFileSync('public/' + file));

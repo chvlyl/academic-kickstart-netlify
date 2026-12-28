@@ -8,7 +8,7 @@ interface Props {
   title: string;
   description: string;
   book?: Edition;
-  catalogue?: Pick<Edition, 'artwork' | 'author' | 'lang'>;
+  catalogue?: Pick<Edition, 'artwork' | 'author' | 'lang'> & { url?: string };
   alternatives?: Pick<Edition, 'url' | 'lang'>[];
   reader?: boolean;
 }
@@ -51,7 +51,7 @@ const pageTitle = title + ' | ' + (display?.author ?? owner);
       import '../../scripts/book-reader.js';
     </script>
   </head>
-  <body data-edition={book?.url}>
+  <body data-edition={book?.url ?? catalogue?.url}>
     <a class="skip" href="#main">{en ? 'Skip to content' : '跳到正文'}</a>
     {!reader && (
       <header class="mast" lang="en">

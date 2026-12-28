@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 
 interface Catalogue {
   book: Pick<Volume['book'], 'language'>;
-  opening?: never;
+  opening?: { slug: string; short: string; url: string };
   closing?: never;
   chapters: { number: string; name: string; pages: { number: string; short: string }[] }[];
 }
@@ -12,7 +12,7 @@ interface Props { volume: Volume | Catalogue; current?: string }
 const { volume, current } = Astro.props;
 const { opening, closing, chapters } = volume;
 const en = volume.book.language === 'en';
-const unit = (n: number) => opening
+const unit = (n: number) => closing
   ? (en ? (n === 1 ? 'section' : 'sections') : '节')
   : (en ? (n === 1 ? 'chapter' : 'chapters') : '章');
 ---

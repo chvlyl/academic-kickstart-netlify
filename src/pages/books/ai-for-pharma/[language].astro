@@ -3,9 +3,7 @@ import Contents from '../../../components/books/Contents.astro';
 import LanguageLink from '../../../components/books/LanguageLink.astro';
 import Layout from '../../../components/books/Layout.astro';
 import Overview from '../../../components/books/Overview.astro';
-import zh from '../../../data/ai-for-pharma.json';
-import en from '../../../data/ai-for-pharma.en.json';
-import { covers } from '../../../lib/pharma';
+import { covers, pharmaChapters, pharmaPreface } from '../../../lib/pharma';
 import '../../../styles/pharma.css';
 
 export function getStaticPaths() {
@@ -14,16 +12,14 @@ export function getStaticPaths() {
 interface Props { book: (typeof covers)[number] }
 const { book } = Astro.props;
 const other = covers.find(cover => cover.language !== book.language);
-const parts = book.language === 'en' ? en : zh;
-let count = 0;
-const chapters = parts.map(({ number, name, chapters }) => ({
-  number, name, pages: chapters.map(short => ({ number: String(++count).padStart(2, '0'), short })),
-}));
+const chapters = pharmaChapters(book.language);
+const preface = book.language === 'zh' ? await pharmaPreface() : undefined;
+const opening = preface ? { slug: preface.slug, short: preface.short, url: preface.url } : undefined;
 const title = book.title + ' ' + book.subtitle;
 ---
 <Layout catalogue={book} alternatives={covers} title={title} description={book.shelfNote}>
-  <Overview book={{ ...book, description: book.shelfNote }}>
+  <Overview book={{ ...book, description: book.shelfNote }} openingUrl={opening?.url}>
     <LanguageLink slot="language" other={other} />
-    <Contents volume={{ book, chapters }} />
+    <Contents volume={{ book, opening, chapters }} />
   </Overview>
 </Layout>

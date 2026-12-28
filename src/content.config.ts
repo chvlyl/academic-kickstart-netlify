@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob, type LoaderContext } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { englishRoot, journeyURL } from './lib/journey-source.mjs';
+import { pharmaURL } from './lib/pharma-source.mjs';
 
 const markdown = glob({
   base: journeyURL,
@@ -28,4 +29,31 @@ const sections = defineCollection({
   }),
 });
 
-export const collections = { sections };
+const pharmaMarkdown = pharmaURL
+  ? glob({
+      base: pharmaURL,
+      pattern: 'sections/preface.md',
+      generateId: ({ entry }) => 'ai-for-pharma/zh/' + entry.replace(/\.md$/, ''),
+    })
+  : undefined;
+
+const pharmaSections = defineCollection({
+  loader: pharmaMarkdown
+    ? {
+        ...pharmaMarkdown,
+        async load(context: LoaderContext) {
+          if (context.meta.get('source') !== pharmaURL!.href) {
+            context.store.clear();
+            context.meta.set('source', pharmaURL!.href);
+          }
+          await pharmaMarkdown.load(context);
+        },
+      }
+    : () => [],
+  schema: z.object({
+    title: z.string().min(1),
+    short: z.string().optional(),
+  }),
+});
+
+export const collections = { sections, pharmaSections };

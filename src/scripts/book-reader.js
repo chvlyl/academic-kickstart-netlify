@@ -195,7 +195,7 @@ if (reader) {
     else if (small.matches && side.contains(document.activeElement)) opener.focus();
     if (visible) {
       const active = find('[aria-current]', side);
-      if (active.offsetTop + active.offsetHeight > side.clientHeight)
+      if (active && active.offsetTop + active.offsetHeight > side.clientHeight)
         side.scrollTop = active.offsetTop - side.clientHeight / 2;
     }
   }
@@ -228,14 +228,14 @@ if (reader) {
     if (!event.target.closest('.popover,[data-action=text]')) popover.hidden = true;
   });
   document.addEventListener('keydown', (e) => {
-    if (search.open || e.altKey || e.metaKey || e.ctrlKey || e.isComposing) return;
+    if (search?.open || e.altKey || e.metaKey || e.ctrlKey || e.isComposing) return;
     if (e.key === 'Escape') {
       if (reader.classList.contains('drawer')) sidebar(false);
       popover.hidden = true;
     }
     if (!popover.hidden || reader.classList.contains('drawer')) return;
-    if (e.key === 'ArrowLeft') find('[rel=prev]').click();
-    if (e.key === 'ArrowRight') find('[rel=next]').click();
+    if (e.key === 'ArrowLeft') find('[rel=prev]')?.click();
+    if (e.key === 'ArrowRight') find('[rel=next]')?.click();
   });
   const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
   const ratio = () => Math.min(1, Math.max(0, scrollY / maxScroll()));
