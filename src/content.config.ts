@@ -33,7 +33,12 @@ const pharmaMarkdown = pharmaURL
   ? glob({
       base: pharmaURL,
       // Exact public files only: the preface and approved chapters.
-      pattern: ['sections/preface.md', 'sections/01-how-a-drug-is-born.md'],
+      pattern: [
+        'sections/preface.md',
+        'sections/01-how-a-drug-is-born.md',
+        'sections/02-the-business-of-pharma.md',
+        'sections/03-how-pharma-chooses.md',
+      ],
       generateId: ({ entry }) => 'ai-for-pharma/zh/' + entry.replace(/\.md$/, ''),
     })
   : undefined;

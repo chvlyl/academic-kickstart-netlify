@@ -8,7 +8,7 @@ const base = 'books/my-ai-journey/';
 const root = lang => lang === 'zh' ? source : join(source, '..', 'en');
 const check = (value, reason) => { if (!value) throw new Error(reason); };
 // Chinese chapters approved for public reading. Releases may predate a chapter.
-const pharmaChapterIds = ['01-how-a-drug-is-born'];
+const pharmaChapterIds = ['01-how-a-drug-is-born', '02-the-business-of-pharma', '03-how-pharma-chooses'];
 const unsafeMarkdown = /<!--|file:\/\/|\/Users\/|github_pat_|PRIVATE_CANARY|\.gitbook\/|javascript:|<script\b|\]\(\s*(?!https:\/\/)/i;
 function sections(bytes) {
   const book = JSON.parse(bytes);
@@ -187,7 +187,9 @@ function verify() {
       : !prefacePage.includes('01-how-a-drug-is-born')),
     'Invalid Chinese preface page');
   console.log('Verified Chinese preface page for AI for Pharma');
-  for (const id of chapterIds) {
+  for (const [index, id] of chapterIds.entries()) {
+    const prev = chapterRoutes[index - 1] ?? 'zh/preface/';
+    const next = chapterRoutes[index + 1] ?? 'zh/#contents';
     const md = readFileSync(join(pharma, 'sections/' + id + '.md'), 'utf8');
     const title = JSON.parse(md.match(/^title:\s*(.+)$/m)?.[1] ?? '""');
     const html = readFileSync('dist/' + bookRoot + 'zh/' + id + '/index.html', 'utf8');
@@ -195,7 +197,8 @@ function verify() {
     check(title && html.includes('<html lang="zh-Hans"')
       && html.includes('<title>' + title + ' | ' + data.title + ' | ' + data.author + '</title>')
       && html.includes('<h1>' + title + '</h1>')
-      && html.includes('rel="prev" href="' + prefix + 'zh/preface/"')
+      && html.includes('rel="prev" href="' + prefix + prev + '"')
+      && html.includes('rel="next" href="' + prefix + next + '"')
       && (article.match(/<svg\b/g)?.length ?? 0) === (md.match(/<svg\b/g)?.length ?? 0)
       && !/data-action="search"|OUTLINE|<script\b/.test(article),
       'Invalid Chinese chapter page: ' + id);
