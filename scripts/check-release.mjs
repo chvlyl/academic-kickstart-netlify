@@ -17,6 +17,7 @@ const pharmaChapterIds = [
   '04-time-over-money',
   '05-the-business-of-pharma',
   '06-how-pharma-chooses',
+  '07-drug-regulation-and-gxp',
 ];
 const unsafeMarkdown = /<!--|file:\/\/|\/Users\/|github_pat_|PRIVATE_CANARY|\.gitbook\/|javascript:|<script\b|\]\(\s*(?!https:\/\/)/i;
 function sections(bytes) {

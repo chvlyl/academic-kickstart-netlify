@@ -41,6 +41,7 @@ const pharmaMarkdown = pharmaURL
         'sections/04-time-over-money.md',
         'sections/05-the-business-of-pharma.md',
         'sections/06-how-pharma-chooses.md',
+        'sections/07-drug-regulation-and-gxp.md',
       ],
       generateId: ({ entry }) => 'ai-for-pharma/zh/' + entry.replace(/\.md$/, ''),
     })
