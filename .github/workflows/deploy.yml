@@ -98,6 +98,8 @@ jobs:
           export CHASING_DREAMS_ZH="$RUNNER_TEMP/checked-book/zh"
           export AI_FOR_PHARMA_ZH="$RUNNER_TEMP/checked-pharma/zh"
           node scripts/check-release.mjs prepare
+          echo "CHASING_DREAMS_UPDATED=$(git -C .book-input show -s --format=%cs HEAD)" >> "$GITHUB_ENV"
+          echo "AI_FOR_PHARMA_UPDATED=$(git -C .pharma-input show -s --format=%cs HEAD)" >> "$GITHUB_ENV"
           echo "AI_FOR_PHARMA_ZH=$AI_FOR_PHARMA_ZH" >> "$GITHUB_ENV"
           echo "CHASING_DREAMS_ZH=$CHASING_DREAMS_ZH" >> "$GITHUB_ENV"
       - name: Check, build and scan static output

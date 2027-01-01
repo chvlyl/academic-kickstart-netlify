@@ -6,6 +6,8 @@ const source = process.env.CHASING_DREAMS_ZH;
 const pharma = process.env.AI_FOR_PHARMA_ZH;
 const base = 'books/my-ai-journey/';
 const root = lang => lang === 'zh' ? source : join(source, '..', 'en');
+const checkDate = (html, date) => check((!date && !process.env.GITHUB_ACTIONS)
+  || html.includes('<time datetime="' + date + '">'), 'Incorrect book release date');
 const check = (value, reason) => { if (!value) throw new Error(reason); };
 // Chinese chapters approved for public reading. Releases may predate a chapter.
 const pharmaChapterIds = [
@@ -121,6 +123,7 @@ function verify() {
       expected.add(file);
       const html = readFileSync('dist/' + file, 'utf8');
       check(html.includes('<html lang="' + (lang === 'zh' ? 'zh-Hans' : 'en') + '"'), 'Incorrect page language');
+      if (!slug) checkDate(html, process.env.CHASING_DREAMS_UPDATED);
       if (languages.length === 2) {
         const alternate = prefix.slice(0, -3) + (lang === 'zh' ? 'en/' : 'zh/') + slug;
         check(html.includes('href="' + alternate + '"'), 'Missing matching language link');
@@ -157,6 +160,7 @@ function verify() {
       && text(part.name) && Array.isArray(part.chapters) && part.chapters.length === sizes[i]
       && part.chapters.every(text)), 'Invalid contents list for ' + lang);
     const page = readFileSync('dist/' + bookRoot + route + 'index.html', 'utf8');
+    checkDate(page, process.env.AI_FOR_PHARMA_UPDATED);
     const title = jacket.title + ' ' + jacket.subtitle + ' | ' + data.author;
     check(page.includes('<title>' + title + '</title>')
       && page.includes('property="og:title" content="' + title + '"')

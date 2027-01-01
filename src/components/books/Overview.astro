@@ -1,5 +1,6 @@
 ---
 import type { Edition } from '../../lib/books';
+import { releaseDate } from '../../lib/release-date.mjs';
 import Cover from './Cover.astro';
 import Icon from './Icon.astro';
 
@@ -9,6 +10,8 @@ interface Props {
 }
 const { book, openingUrl } = Astro.props;
 const en = book.language === 'en';
+const updated = releaseDate(book.id);
+const dateLabel = new Date(updated).toLocaleDateString(en ? 'en-US' : 'zh-CN', { dateStyle: 'long', timeZone: 'UTC' });
 const waves = Array.from({ length: 33 }, (_, n) => {
   const t = n / 32;
   return `M-20 ${120+190*t} C140 ${140+280*t},260 ${530-130*t},435 ${400-140*t} S725 ${70+440*t},960 ${180+220*t} S1290 ${430-430*t},1460 ${170-155*t}`;
@@ -24,7 +27,10 @@ const waves = Array.from({ length: 33 }, (_, n) => {
       <div class="book-info">
         <h1>{book.title}</h1>
         <p class="subtitle">{book.subtitle}</p>
-        <p class="byline">{en ? 'by ' + book.author : <Fragment>{book.author} <small>著</small></Fragment>}</p>
+        <p class="byline">
+          <span>{en ? 'by ' + book.author : <Fragment>{book.author}{' '}<small>著</small></Fragment>}</span>
+          <small class="updated">{en ? 'Updated' : '更新于'} <time datetime={updated}>{dateLabel}</time></small>
+        </p>
         <p class="blurb">{book.description}</p>
         <div class="cta">
           <a class="primary" data-start={openingUrl ? '' : undefined} href={openingUrl ?? '#contents'}>

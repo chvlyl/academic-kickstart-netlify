@@ -249,13 +249,20 @@ html {
   margin-top: 17px;
   font: 600 18px var(--roman);
   color: var(--accent);
-  gap: 7px;
+  flex-wrap: wrap;
+  gap: 7px 14px;
 }
 .byline small {
   font:
     400 14px -apple-system,
     'PingFang SC',
     sans-serif;
+}
+.byline .updated {
+  border-inline-start: 1px solid var(--hair);
+  padding-inline-start: 14px;
+  color: var(--muted);
+  white-space: nowrap;
 }
 .book-info .blurb {
   margin-top: 24px;

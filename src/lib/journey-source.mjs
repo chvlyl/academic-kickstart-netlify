@@ -1,13 +1,13 @@
 import { existsSync, realpathSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { pathToFileURL } from 'node:url';
 
-const site = fileURLToPath(new URL('../../', import.meta.url));
 const requested = process.env.CHASING_DREAMS_ZH;
 if (process.env.GITHUB_ACTIONS && !requested) {
   throw new Error('GitHub Actions requires a verified release in CHASING_DREAMS_ZH.');
 }
-const source = requested ?? resolve(site, '../../../MyBook/MyAIJourney-writing/manuscript/zh');
+// Both preview and build run from the site root, including bundled prerender code.
+const source = requested ?? resolve('../../../MyBook/MyAIJourney-writing/manuscript/zh');
 if (!source || !existsSync(source)) {
   throw new Error('Chasing Dreams manuscript unavailable. Set CHASING_DREAMS_ZH to the absolute path of manuscript/zh.');
 }
