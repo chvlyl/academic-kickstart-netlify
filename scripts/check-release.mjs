@@ -8,7 +8,14 @@ const base = 'books/my-ai-journey/';
 const root = lang => lang === 'zh' ? source : join(source, '..', 'en');
 const check = (value, reason) => { if (!value) throw new Error(reason); };
 // Chinese chapters approved for public reading. Releases may predate a chapter.
-const pharmaChapterIds = ['01-how-a-drug-is-born', '02-the-business-of-pharma', '03-how-pharma-chooses'];
+const pharmaChapterIds = [
+  '01-how-a-drug-is-born',
+  '02-why-a-billion-dollars',
+  '03-why-ten-years',
+  '04-time-over-money',
+  '05-the-business-of-pharma',
+  '06-how-pharma-chooses',
+];
 const unsafeMarkdown = /<!--|file:\/\/|\/Users\/|github_pat_|PRIVATE_CANARY|\.gitbook\/|javascript:|<script\b|\]\(\s*(?!https:\/\/)/i;
 function sections(bytes) {
   const book = JSON.parse(bytes);
@@ -132,7 +139,7 @@ function verify() {
     { route: 'en/', lang: 'en', file: 'ai-for-pharma.en.json', action: 'Read in English', jacket: data.englishCover },
     { route: 'zh/', lang: 'zh-Hans', file: 'ai-for-pharma.json', action: '阅读中文版', jacket: data },
   ];
-  const sizes = [3, 4, 12, 4, 6, 2, 4, 5];
+  const sizes = [7, 4, 12, 4, 6, 2, 4, 6];
   const prefaceMd = readFileSync(join(pharma, 'sections/preface.md'), 'utf8');
   const prefaceTitle = JSON.parse(prefaceMd.match(/^title:\s*(.+)$/m)?.[1] ?? '""');
   const prefaceShort = JSON.parse(prefaceMd.match(/^short:\s*(.+)$/m)?.[1] ?? '""');

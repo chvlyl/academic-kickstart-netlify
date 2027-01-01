@@ -3,9 +3,13 @@
     "number": "Part 1",
     "name": "Inside the Pharmaceutical Industry",
     "chapters": [
-      "How a New Drug Is Born",
+      "The Ten-Year, Billion-Dollar Rule",
+      "Why a New Drug Costs a Billion Dollars",
+      "Why a New Drug Takes Ten Years",
+      "Why Time Matters More Than Money, and How AI Can Speed Things Up",
       "How Drug Companies, CROs, and AI Firms Do Business",
-      "How Drug Companies Decide Which Medicines to Develop"
+      "How Drug Companies Decide Which Medicines to Develop",
+      "How Drug Regulation and GxP Came to Be"
     ]
   },
   {
@@ -82,6 +86,7 @@
     "chapters": [
       "Bringing AI into Drug Companies, from Research Papers to Daily Practice",
       "Virtual Cells and the Quest to Recreate Life in a Computer",
+      "Virtual Organs and Mechanistic Models of the Human Body",
       "Can an AI Scientist Make a Discovery?",
       "When AI Runs Experiments in an Autonomous Lab",
       "How Much Faster Can AI Make Drug Development?"

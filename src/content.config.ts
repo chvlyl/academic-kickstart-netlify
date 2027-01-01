@@ -36,8 +36,11 @@ const pharmaMarkdown = pharmaURL
       pattern: [
         'sections/preface.md',
         'sections/01-how-a-drug-is-born.md',
-        'sections/02-the-business-of-pharma.md',
-        'sections/03-how-pharma-chooses.md',
+        'sections/02-why-a-billion-dollars.md',
+        'sections/03-why-ten-years.md',
+        'sections/04-time-over-money.md',
+        'sections/05-the-business-of-pharma.md',
+        'sections/06-how-pharma-chooses.md',
       ],
       generateId: ({ entry }) => 'ai-for-pharma/zh/' + entry.replace(/\.md$/, ''),
     })
