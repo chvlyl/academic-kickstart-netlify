@@ -7,6 +7,7 @@ import artwork from '@journey/cover.png';
 
 export const home = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
 export const shelf = home + 'books/';
+export const videosPage = home + 'videos/';
 export const owner = 'Eric Zhang Chen';
 
 // Validate the same external manifests that Vite watches during editing.

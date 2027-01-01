@@ -1,0 +1,15 @@
+---
+import { home, shelf, videosPage } from '../lib/books';
+
+const path = Astro.url.pathname;
+const links = [
+  { label: 'Home', url: home, selected: path === home },
+  { label: 'Books', url: shelf, selected: path.startsWith(shelf) },
+  { label: 'Videos', url: videosPage, selected: path.startsWith(videosPage) },
+];
+---
+<nav aria-label="Main navigation">
+  {links.map(({ label, url, selected }) => (
+    <a class:list={{ selected }} href={url} aria-current={selected ? 'page' : undefined}>{label}</a>
+  ))}
+</nav>

@@ -1,5 +1,6 @@
 ---
-import { coverImage, editions, home, owner, shelf, type Edition } from '../../lib/books';
+import { coverImage, editions, home, owner, type Edition } from '../../lib/books';
+import Nav from '../Nav.astro';
 import Icon from './Icon.astro';
 import Tools from './Tools.astro';
 import '../../styles/books.css';
@@ -56,11 +57,8 @@ const pageTitle = title + ' | ' + (display?.author ?? owner);
     {!reader && (
       <header class="mast" lang="en">
         <div class="container bar">
-          <a class="signature" href={home}><Icon name="logo" />{owner}</a>
-          <nav aria-label="Main navigation">
-            <a href={home}>Home</a>
-            <a class="selected" href={shelf}>Books</a>
-          </nav>
+          <a class="signature" href={home} aria-label={owner}><Icon name="logo" /><span>{owner}</span></a>
+          <Nav />
           <Tools isShelf={!book} en={en} />
         </div>
       </header>
@@ -83,3 +81,10 @@ const pageTitle = title + ' | ' + (display?.author ?? owner);
     )}
   </body>
 </html>
+
+<style>
+  /* Leave room for Books, Videos and the tools on phones. */
+  @media (max-width: 480px) {
+    .signature span { display: none; }
+  }
+</style>

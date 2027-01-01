@@ -1,0 +1,88 @@
+---
+import type videos from '../data/videos.json';
+
+interface Props { video: (typeof videos)[number]; number: number }
+const { video, number } = Astro.props;
+const youtube = (id: string) => `https://www.youtube-nocookie.com/embed/${id}`;
+const versions = [
+  { id: video.en, label: 'YouTube (English)', url: youtube(video.en) },
+  { id: video.zh, label: 'YouTube (Chinese)', url: youtube(video.zh) },
+].filter((version) => version.id);
+---
+<div class="video">
+  <iframe
+    src={versions[0].url}
+    title={`Video ${number}: ${versions[0].label}`}
+    loading="lazy"
+    allow="encrypted-media; fullscreen; picture-in-picture"
+    allowfullscreen
+    referrerpolicy="strict-origin-when-cross-origin"
+  ></iframe>
+  <div class="versions" role="group" aria-label={`Video ${number} versions`}>
+    {versions.map((version, index) => (
+      <button type="button" data-url={version.url} aria-pressed={index === 0 ? 'true' : 'false'}>{version.label}</button>
+    ))}
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.video').forEach((video, index) => {
+    const buttons = video.querySelectorAll<HTMLButtonElement>('button');
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') === 'true') return;
+      // A new frame stops the old player without adding a browser history entry.
+      const current = video.querySelector('iframe')!;
+      const next = current.cloneNode() as HTMLIFrameElement;
+      next.src = button.dataset.url!;
+      next.title = `Video ${index + 1}: ${button.textContent}`;
+      current.replaceWith(next);
+      buttons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+    }));
+  });
+</script>
+
+<style>
+  iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 6px;
+    background: #111;
+  }
+  .versions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  button {
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  button:hover,
+  button[aria-pressed='true'] {
+    border-color: currentColor;
+    color: var(--accent, var(--link));
+  }
+  button[aria-pressed='true'] {
+    font-weight: 600;
+  }
+  button:focus-visible {
+    outline: 2px solid var(--accent, var(--link));
+    outline-offset: 3px;
+  }
+  @media (max-width: 374px) {
+    button {
+      padding: 0 8px;
+      font-size: 13px;
+    }
+  }
+</style>

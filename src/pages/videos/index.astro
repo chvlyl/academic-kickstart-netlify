@@ -1,0 +1,22 @@
+---
+import Layout from '../../components/books/Layout.astro';
+import Video from '../../components/Video.astro';
+import videos from '../../data/videos.json';
+---
+<Layout title="Videos" description="Videos about AI research by Eric Zhang Chen, in English and Chinese.">
+  <main class="container shelf" id="main">
+    <h1>Videos</h1>
+    <div class="videos">
+      {videos.map((video, index) => <Video video={video} number={index + 1} />)}
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .videos {
+    display: grid;
+    gap: 56px;
+    max-width: 800px;
+    margin: 36px auto 0;
+  }
+</style>

@@ -1,6 +1,8 @@
 ---
 import PharmaCovers from '../components/books/PharmaCovers.astro';
 import Publication from '../components/Publication.astro';
+import Nav from '../components/Nav.astro';
+import Icon from '../components/books/Icon.astro';
 import BookCard from '../components/books/Card.astro';
 import { chineseEdition, shelf } from '../lib/books';
 import profile from '../data/profile.json';
@@ -41,6 +43,11 @@ const socialIcons: Record<string, string> = {
   </head>
   <body class="profile">
     <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <a href={base} aria-label={profile.name}><Icon name="logo" /></a>
+      <Nav />
+    </header>
 
     <main id="main" class="page">
       <section id="about" class="about" aria-labelledby="name">
